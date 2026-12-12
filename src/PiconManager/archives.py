@@ -470,4 +470,3 @@ def downloadName(url):
 	name = basename(url.split("?", 1)[0].split("#", 1)[0].rstrip("/")) or "source"
 	name = "".join(x if x.isalnum() or x in "._-" else "_" for x in name)[-80:]
 	return name if isArchiveName(name) else f"{name}.archive"
-
