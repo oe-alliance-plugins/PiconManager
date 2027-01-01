@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 17:10+0100\n"
+"POT-Creation-Date: 2027-01-01 22:14+0100\n"
 "PO-Revision-Date: 2025-05-18 18:06+0200\n"
 "Last-Translator: Massimo Pissarello <mapi68@gmail.com>\n"
 "Language-Team: Italian <>\n"
@@ -308,6 +308,9 @@ msgstr "Bordeaux"
 
 msgid "CSV (spreadsheet)"
 msgstr "CSV (foglio di calcolo)"
+
+msgid "CSV: also the picon names as service reference, UTF-8 and SNP name."
+msgstr "CSV: anche i nomi dei Picon come riferimento del servizio, nome UTF-8 e SNP."
 
 msgid "Cable"
 msgstr "Cavo"
@@ -2603,6 +2606,9 @@ msgstr "tipo di archivio sconosciuto"
 
 msgid "upper case"
 msgstr "maiuscolo"
+
+msgid "utf8-picon-list.txt: UTF-8 name=reference of the DVB channels."
+msgstr "utf8-picon-list.txt: nome UTF-8=riferimento dei canali DVB."
 
 msgid "very small"
 msgstr "molto piccolo"

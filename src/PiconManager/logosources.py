@@ -185,6 +185,15 @@ class LogoNames:
 			self.loadedAt = monotonic()
 			return bool(self.files)
 
+	def release(self):
+		"""Forget the lists (the plugin is closed); not while a thread loads them."""
+		if self.lock.acquire(blocking=False):
+			try:
+				self.files, self.aliases, self.srefs, self.versions = set(), {}, {}, {}
+				self.dirUrl = self.loadedAt = None
+			finally:
+				self.lock.release()
+
 	def read(self, dirUrl, fetch):
 		raise NotImplementedError
 

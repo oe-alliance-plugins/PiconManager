@@ -9,6 +9,15 @@ English: [CHANGELOG.md](CHANGELOG.md).
 
 - Bouquet-Picon-Editor: Beim Speichern eines Textpicons stürzte Enigma2 ab, das Picon wurde nicht gespeichert (seit
   2.7.9).
+- Listen der Sender: Die CSV-Dateien enthalten auch den Picon-Namen jedes Senders als Service-Referenz, UTF-8- und
+  SNP-Name. Neue Datei utf8-picon-list.txt mit UTF-8-Name=Referenz der DVB-Sender, im Format von picons/picons.
+- Start von Enigma2: Nur noch die kleine plugin.py wird geladen, Bildschirme und Downloads (ui.py) erst beim Öffnen
+  des Plugins. Die Suche nach neuen Sendern ohne Picon lädt sie nur nach einer Änderung der Bouquets.
+- Die Listen der Logo-Sets (etwa 20 MB) und die Bilder des Picon-Stils verlassen den Speicher eine Minute nach dem
+  Schließen des Plugins.
+- Skins mit hellem Hintergrund: dunkle statt heller Texte.
+- Wurden die Picon-Suche in allen Quellen, der Vorher/Nachher- oder der Info-Bildschirm noch während des Ladens
+  geschlossen, stand ein Fehler im Log.
 
 ## 2.8.2 - 2026-12-22
 

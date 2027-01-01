@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 17:10+0100\n"
+"POT-Creation-Date: 2027-01-01 22:14+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Russian\n"
@@ -302,6 +302,9 @@ msgstr "Бордовый"
 
 msgid "CSV (spreadsheet)"
 msgstr "CSV (электронная таблица)"
+
+msgid "CSV: also the picon names as service reference, UTF-8 and SNP name."
+msgstr "CSV: также имена пиконов как референс сервиса, имя UTF-8 и SNP."
 
 msgid "Cable"
 msgstr "Кабель"
@@ -2597,6 +2600,9 @@ msgstr "неизвестный вид архива"
 
 msgid "upper case"
 msgstr "заглавные буквы"
+
+msgid "utf8-picon-list.txt: UTF-8 name=reference of the DVB channels."
+msgstr "utf8-picon-list.txt: имя UTF-8=референс каналов DVB."
 
 msgid "very small"
 msgstr "очень маленький"

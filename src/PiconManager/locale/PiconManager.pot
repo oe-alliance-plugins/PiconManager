@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 17:10+0100\n"
+"POT-Creation-Date: 2027-01-01 22:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -301,6 +301,9 @@ msgid "Burgundy"
 msgstr ""
 
 msgid "CSV (spreadsheet)"
+msgstr ""
+
+msgid "CSV: also the picon names as service reference, UTF-8 and SNP name."
 msgstr ""
 
 msgid "Cable"
@@ -2554,6 +2557,9 @@ msgid "unknown kind of archive"
 msgstr ""
 
 msgid "upper case"
+msgstr ""
+
+msgid "utf8-picon-list.txt: UTF-8 name=reference of the DVB channels."
 msgstr ""
 
 msgid "very small"
