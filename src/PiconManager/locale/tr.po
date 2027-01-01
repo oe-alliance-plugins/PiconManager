@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:14+0100\n"
+"POT-Creation-Date: 2027-01-01 23:01+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Turkish\n"
@@ -180,6 +180,16 @@ msgstr "Tüm kanallar"
 msgid "All channels / only without picon / only odd picons"
 msgstr "Tüm kanallar / yalnızca picon'suz / yalnızca farklı picon'lar"
 
+msgid "All lists and reports of the plugin in one place, each one explained: the channels with and without picon, what the last download did not find, the last picon check, the debug log, the changes and the sets. View them, create new lists of the channels and delete old ones."
+msgstr "Eklentinin tüm listeleri ve raporları tek yerde, her biri açıklamalı: piconu olan ve olmayan kanallar, son indirmenin bulamadıkları, son picon denetimi, hata ayıklama günlüğü, değişiklikler ve setler. Görüntüleyin, yeni kanal listeleri oluşturun ve eskileri silin."
+
+#, python-format
+msgid "All lists of %s"
+msgstr "%s tarihli tüm listeler"
+
+msgid "All older lists"
+msgstr "Daha eski tüm listeler"
+
 #, python-format
 msgid "All picons: %d"
 msgstr "Tüm picon'lar: %d"
@@ -341,11 +351,20 @@ msgstr "Buketlerin kanalları"
 msgid "Channels sharing a picon get a link to one file instead of a copy each."
 msgstr "Aynı picon'u paylaşan kanallar, her biri için bir kopya yerine tek bir dosyaya bağlantı alır."
 
+msgid "Channels that get no file name in the chosen name format, or the same one as another channel. Empty when the names are as in the picon folder."
+msgstr "Seçilen ad biçiminde dosya adı almayan veya başka bir kanalla aynı adı alan kanallar. Adlar picon klasöründeki gibiyse boştur."
+
 msgid "Channels the parental control hides in the channel list get picons too."
 msgstr "Ebeveyn denetiminin kanal listesinde gizlediği kanallar da picon alır."
 
-msgid "Channels without picon"
-msgstr "Piconu olmayan kanallar"
+msgid "Channels with picon"
+msgstr "Piconu olan kanallar"
+
+msgid "Channels without a file name of their own"
+msgstr "Kendi dosya adı olmayan kanallar"
+
+msgid "Channels without picon in the folder"
+msgstr "Klasörde piconu olmayan kanallar"
 
 #, python-format
 msgid "Channels without picon: %d"
@@ -448,6 +467,9 @@ msgstr "%s yazılamadı"
 msgid "Cream"
 msgstr "Krem"
 
+msgid "Create lists"
+msgstr "Liste oluştur"
+
 msgid "Create text picons:"
 msgstr "Metin picon'ları oluştur:"
 
@@ -531,6 +553,9 @@ msgstr "Kanalın picon'unu sil"
 #, python-format
 msgid "Delete the style \"%s\"?"
 msgstr "\"%s\" stili silinsin mi?"
+
+msgid "Delete this list?"
+msgstr "Bu liste silinsin mi?"
 
 #, python-brace-format
 msgid "Deleted: {}"
@@ -630,6 +655,12 @@ msgstr "Her kanalın bir picon'u var."
 
 msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
 msgstr "Buketlerdeki her kanal kendi picon'u ile: picon'suz olanlar kırmızı, özel picon'lar mavi (indirmeler onları korur). Picon kopyalama, ekleme ve silme, son değişiklikleri geri alma. EPG: buketlere göre gruplu, CH+ / CH-: sonraki buket. 0: ızgara görünümü. Sarı: yalnızca picon'suz veya yalnızca farklı picon'lar. OK: picon'suz sonraki kanal. MENU: picon'u tüm kaynaklarda arama, tek picon için picon stili, kendi resminiz, özel picon işareti, metin picon'ları, IPTV logoları, bukete git, kanal ara."
+
+msgid "Every channel with a picon in the picon folder: the name of the file, orbital position, TV or radio, bouquet and service reference."
+msgstr "Picon klasöründe piconu olan tüm kanallar: dosya adı, yörünge konumu, TV veya radyo, buket ve servis referansı."
+
+msgid "Every channel without a picon in the picon folder, with the name the file needs: to look for the picons or to make them. IPTV channels are in it too."
+msgstr "Picon klasöründe piconu olmayan tüm kanallar, dosyanın alması gereken adla: piconları aramak veya yapmak için. IPTV kanalları da içindedir."
 
 msgid "Every kind of picon folder is there once: nothing to merge."
 msgstr "Her picon klasörü türünden yalnızca bir tane var: birleştirilecek bir şey yok."
@@ -868,8 +899,8 @@ msgstr "\"removed\" alt klasöründe"
 msgid "Include channels hidden by parental control:"
 msgstr "Ebeveyn denetimiyle gizlenen kanalları dahil et:"
 
-msgid "Info: plugin, system, reports"
-msgstr "Bilgi: eklenti, sistem, raporlar"
+msgid "Info: plugin, system"
+msgstr "Bilgi: eklenti, sistem"
 
 msgid "Insert picon"
 msgstr "Picon yapıştır"
@@ -966,6 +997,9 @@ msgstr "Silinen bağlantılar: %d"
 
 msgid "List view"
 msgstr "Liste görünümü"
+
+msgid "Lists and reports"
+msgstr "Listeler ve raporlar"
 
 msgid "Lists of the channels"
 msgstr "Kanal listeleri"
@@ -1278,11 +1312,17 @@ msgstr "%s içinde yeterli boş alan yok."
 msgid "Not everything could be put back:"
 msgstr "Her şey geri alınamadı:"
 
+msgid "Not found in the last download"
+msgstr "Son indirmede bulunamayanlar"
+
 msgid "Not older than X days:"
 msgstr "X günden eski olmayan:"
 
 msgid "Not older than X days: "
 msgstr "X günden eski olmayan: "
+
+msgid "Not there yet: GREEN writes the lists of the channels."
+msgstr "Henüz yok: YEŞİL kanal listelerini oluşturur."
 
 #, python-format
 msgid "Not used (not on this receiver, the default instead): %s"
@@ -1323,6 +1363,9 @@ msgstr "Yalnızca kanal listeleri: picon yok, sadece hangi kanalların picon'u o
 
 msgid "Only odd picons"
 msgstr "Yalnızca farklı"
+
+msgid "Only this list"
+msgstr "Yalnızca bu liste"
 
 msgid "Only without picon"
 msgstr "Yalnızca picon'suz"
@@ -1677,9 +1720,6 @@ msgstr "%s picon'u IPTV kanalının logosuyla değiştirilsin mi?"
 #, python-format
 msgid "Replace the style \"%s\"?"
 msgstr "\"%s\" stili değiştirilsin mi?"
-
-msgid "Reports"
-msgstr "Raporlar"
 
 msgid "Rest: the newer one"
 msgstr "Kalanlar: daha yeni olan"
@@ -2039,8 +2079,8 @@ msgstr "Son taramada bulunan kanallar picon almaz."
 msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
 msgstr "Buketlerin kanalları ya da alıcının bildiği tüm TV ve radyo kanalları, hiçbir bukette olmayanlar da (kanal aramasından sonra kolayca binlerce)."
 
-msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
-msgstr "Son tam indirmenin picon bulamadığı kanallar (eklentinin picon klasörü)."
+msgid "The channels the set of the last complete download had no picon for. Every complete download writes the list again and removes it when nothing is missing. A channel in it can have a picon all the same: one of your own, a text picon or one of an earlier set."
+msgstr "Son tam indirmenin setinde piconu bulunmayan kanallar. Her tam indirme listeyi yeniden yazar ve eksik yoksa kaldırır. Listedeki bir kanalın yine de piconu olabilir: kendi piconunuz, metin piconu veya önceki bir setten."
 
 #, python-format
 msgid "The channels without picon are listed in %s"
@@ -2112,6 +2152,9 @@ msgstr "Picon yüksekliğine göre en büyük harfler: kısa bir ad dev bir blok
 
 msgid "The last result of More > Check the picons: for every channel why the image shows no picon."
 msgstr "Daha fazla > Piconları denetle'nin son sonucu: her kanal için imajın neden picon göstermediği."
+
+msgid "The list is empty."
+msgstr "Liste boş."
 
 #, python-format
 msgid "The list of all channels: %s"
@@ -2292,6 +2335,9 @@ msgstr "Turkuaz"
 msgid "Two corners"
 msgstr "İki köşe"
 
+msgid "UTF-8 name = reference"
+msgstr "UTF-8 adı = referans"
+
 #, python-format
 msgid "Unchanged: %d"
 msgstr "Değişmeyen: %d"
@@ -2359,8 +2405,11 @@ msgstr "VTi adı"
 msgid "VTi name format"
 msgstr "VTi ad biçimi"
 
-msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp."
-msgstr "Eklentinin sürümü, lisansı ve kaynağı; alıcı, piconları ve boş alanıyla picon klasörleri ve ayarlar; raporlar: hata ayıklama günlüğü, son picon denetimi, piconu olmayan kanallar, değişiklikler ve düzenlemeler, setler ve kendi kaynaklar. SOL / SAĞ: sayfalar, SARI: başka bir rapor, YEŞİL: hepsi tek bir metin dosyasına (forum mesajı için), günlük dosyasının yanına, yoksa /tmp."
+msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings. LEFT / RIGHT: the pages, GREEN: this and all reports into one text file (for a forum post), next to the log file, else /tmp."
+msgstr "Eklentinin sürümü, lisansı ve kaynağı; alıcı, piconları ve boş alanıyla picon klasörleri ve ayarlar. SOL / SAĞ: sayfalar, YEŞİL: bunlar ve tüm raporlar tek bir metin dosyasına (forum mesajı için), günlük dosyasının yanına, yoksa /tmp."
+
+msgid "View"
+msgstr "Görüntüle"
 
 msgid "Vignette"
 msgstr "Vinyet"
@@ -2373,6 +2422,9 @@ msgstr "Menekşe"
 
 msgid "When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."
 msgstr "Aynı set klasörde zaten varsa, değişmeyen picon'lar yalnızca sunucuyla karşılaştırılır, yeniden indirilmez."
+
+msgid "Which UTF-8 name belongs to which service reference, for the DVB channels: the format picons/picons uses, to build picon sets of your own. The CSV file has the same for a spreadsheet."
+msgstr "DVB kanalları için hangi UTF-8 adının hangi servis referansına ait olduğu: kendi picon setlerinizi yapmak için picons/picons'un kullandığı biçim. CSV dosyası aynısını hesap tablosu için içerir."
 
 msgid "Which one is kept?"
 msgstr "Hangisi kalsın?"
@@ -2603,8 +2655,8 @@ msgstr "bilinmeyen arşiv türü"
 msgid "upper case"
 msgstr "büyük harf"
 
-msgid "utf8-picon-list.txt: UTF-8 name=reference of the DVB channels."
-msgstr "utf8-picon-list.txt: DVB kanallarının UTF-8 adı=referansı."
+msgid "utf8-picon-list (.txt, .csv): UTF-8 name=reference of the DVB channels."
+msgstr "utf8-picon-list (.txt, .csv): DVB kanallarının UTF-8 adı=referansı."
 
 msgid "very small"
 msgstr "çok küçük"

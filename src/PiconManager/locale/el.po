@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:14+0100\n"
+"POT-Creation-Date: 2027-01-01 23:01+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Greek\n"
@@ -180,6 +180,16 @@ msgstr "Όλα τα κανάλια"
 msgid "All channels / only without picon / only odd picons"
 msgstr "Όλα τα κανάλια / μόνο χωρίς picon / μόνο ασυνήθιστα picon"
 
+msgid "All lists and reports of the plugin in one place, each one explained: the channels with and without picon, what the last download did not find, the last picon check, the debug log, the changes and the sets. View them, create new lists of the channels and delete old ones."
+msgstr "Όλες οι λίστες και οι αναφορές του πρόσθετου σε ένα σημείο, η καθεμία με εξήγηση: τα κανάλια με και χωρίς picon, όσα δεν βρήκε η τελευταία λήψη, ο τελευταίος έλεγχος picon, το log αποσφαλμάτωσης, οι αλλαγές και τα σετ. Προβολή, δημιουργία νέων λιστών καναλιών και διαγραφή παλαιών."
+
+#, python-format
+msgid "All lists of %s"
+msgstr "Όλες οι λίστες της %s"
+
+msgid "All older lists"
+msgstr "Όλες οι παλαιότερες λίστες"
+
 #, python-format
 msgid "All picons: %d"
 msgstr "Όλα τα picon: %d"
@@ -341,11 +351,20 @@ msgstr "Κανάλια των μπουκέτων"
 msgid "Channels sharing a picon get a link to one file instead of a copy each."
 msgstr "Τα κανάλια που μοιράζονται ένα picon παίρνουν σύνδεσμο σε ένα αρχείο αντί για ξεχωριστό αντίγραφο το καθένα."
 
+msgid "Channels that get no file name in the chosen name format, or the same one as another channel. Empty when the names are as in the picon folder."
+msgstr "Κανάλια που δεν παίρνουν όνομα αρχείου στη μορφή ονόματος που επιλέξατε, ή παίρνουν το ίδιο με άλλο κανάλι. Κενή όταν τα ονόματα είναι όπως στον φάκελο picon."
+
 msgid "Channels the parental control hides in the channel list get picons too."
 msgstr "Τα κανάλια που κρύβει ο γονικός έλεγχος στη λίστα καναλιών παίρνουν επίσης picon."
 
-msgid "Channels without picon"
-msgstr "Κανάλια χωρίς picon"
+msgid "Channels with picon"
+msgstr "Κανάλια με picon"
+
+msgid "Channels without a file name of their own"
+msgstr "Κανάλια χωρίς δικό τους όνομα αρχείου"
+
+msgid "Channels without picon in the folder"
+msgstr "Κανάλια χωρίς picon στον φάκελο"
 
 #, python-format
 msgid "Channels without picon: %d"
@@ -448,6 +467,9 @@ msgstr "Αδύνατη η εγγραφή του %s"
 msgid "Cream"
 msgstr "Κρεμ"
 
+msgid "Create lists"
+msgstr "Δημιουργία λιστών"
+
 msgid "Create text picons:"
 msgstr "Δημιουργία picon κειμένου:"
 
@@ -531,6 +553,9 @@ msgstr "Διαγραφή του picon του καναλιού"
 #, python-format
 msgid "Delete the style \"%s\"?"
 msgstr "Διαγραφή του στυλ \"%s\";"
+
+msgid "Delete this list?"
+msgstr "Διαγραφή αυτής της λίστας;"
 
 #, python-brace-format
 msgid "Deleted: {}"
@@ -630,6 +655,12 @@ msgstr "Κάθε κανάλι έχει picon."
 
 msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
 msgstr "Κάθε κανάλι των μπουκέτων με το picon του: χωρίς picon με κόκκινο, δικά σας picon με μπλε (οι λήψεις τα διατηρούν). Αντιγραφή, εισαγωγή και διαγραφή picon, αναίρεση των τελευταίων αλλαγών. EPG: ομαδοποίηση ανά μπουκέτο, CH+ / CH-: επόμενο μπουκέτο. 0: πλέγμα. Κίτρινο: μόνο χωρίς picon ή μόνο ασυνήθιστα picon. OK: επόμενο κανάλι χωρίς picon. MENU: αναζήτηση του picon σε όλες τις πηγές, στυλ picon για ένα picon, δική σας εικόνα, σήμανση ως δικό σας, picon κειμένου, λογότυπα IPTV, μετάβαση σε μπουκέτο, αναζήτηση καναλιού."
+
+msgid "Every channel with a picon in the picon folder: the name of the file, orbital position, TV or radio, bouquet and service reference."
+msgstr "Κάθε κανάλι με picon στον φάκελο picon: όνομα αρχείου, τροχιακή θέση, TV ή ραδιόφωνο, μπουκέτο και αναφορά υπηρεσίας."
+
+msgid "Every channel without a picon in the picon folder, with the name the file needs: to look for the picons or to make them. IPTV channels are in it too."
+msgstr "Κάθε κανάλι χωρίς picon στον φάκελο picon, με το όνομα που χρειάζεται το αρχείο: για να βρείτε ή να φτιάξετε τα picon. Περιέχει και τα κανάλια IPTV."
 
 msgid "Every kind of picon folder is there once: nothing to merge."
 msgstr "Κάθε είδος φακέλου picon υπάρχει μόνο μία φορά: τίποτα για συγχώνευση."
@@ -868,8 +899,8 @@ msgstr "Στον υποφάκελο \"removed\""
 msgid "Include channels hidden by parental control:"
 msgstr "Συμπερίληψη καναλιών κρυμμένων από τον γονικό έλεγχο:"
 
-msgid "Info: plugin, system, reports"
-msgstr "Πληροφορίες: πρόσθετο, σύστημα, αναφορές"
+msgid "Info: plugin, system"
+msgstr "Πληροφορίες: πρόσθετο, σύστημα"
 
 msgid "Insert picon"
 msgstr "Επικόλληση picon"
@@ -966,6 +997,9 @@ msgstr "Διαγραμμένοι σύνδεσμοι: %d"
 
 msgid "List view"
 msgstr "Λίστα"
+
+msgid "Lists and reports"
+msgstr "Λίστες και αναφορές"
 
 msgid "Lists of the channels"
 msgstr "Λίστες των καναλιών"
@@ -1278,11 +1312,17 @@ msgstr "Δεν υπάρχει αρκετός ελεύθερος χώρος στ�
 msgid "Not everything could be put back:"
 msgstr "Δεν επανήλθαν όλα:"
 
+msgid "Not found in the last download"
+msgstr "Δεν βρέθηκαν στην τελευταία λήψη"
+
 msgid "Not older than X days:"
 msgstr "Όχι παλαιότερα από X ημέρες:"
 
 msgid "Not older than X days: "
 msgstr "Όχι παλαιότερα από X ημέρες: "
+
+msgid "Not there yet: GREEN writes the lists of the channels."
+msgstr "Δεν υπάρχει ακόμη: το ΠΡΑΣΙΝΟ δημιουργεί τις λίστες των καναλιών."
 
 #, python-format
 msgid "Not used (not on this receiver, the default instead): %s"
@@ -1323,6 +1363,9 @@ msgstr "Μόνο λίστες των καναλιών: χωρίς picon, μόν�
 
 msgid "Only odd picons"
 msgstr "Μόνο ασυνήθιστα"
+
+msgid "Only this list"
+msgstr "Μόνο αυτή η λίστα"
 
 msgid "Only without picon"
 msgstr "Μόνο χωρίς picon"
@@ -1677,9 +1720,6 @@ msgstr "Αντικατάσταση του picon του %s με το λογότυ
 #, python-format
 msgid "Replace the style \"%s\"?"
 msgstr "Αντικατάσταση του στυλ \"%s\";"
-
-msgid "Reports"
-msgstr "Αναφορές"
 
 msgid "Rest: the newer one"
 msgstr "Υπόλοιπα: το νεότερο"
@@ -2039,8 +2079,8 @@ msgstr "Τα κανάλια της τελευταίας σάρωσης δεν π
 msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
 msgstr "Τα κανάλια των μπουκέτων ή όλα τα κανάλια τηλεόρασης και ραδιοφώνου που γνωρίζει ο δέκτης, και όσα δεν είναι σε κανένα μπουκέτο (μετά από αναζήτηση καναλιών εύκολα χιλιάδες)."
 
-msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
-msgstr "Τα κανάλια για τα οποία η τελευταία πλήρης λήψη δεν βρήκε picon (φάκελος picon του πρόσθετου)."
+msgid "The channels the set of the last complete download had no picon for. Every complete download writes the list again and removes it when nothing is missing. A channel in it can have a picon all the same: one of your own, a text picon or one of an earlier set."
+msgstr "Τα κανάλια για τα οποία το σετ της τελευταίας πλήρους λήψης δεν είχε picon. Κάθε πλήρης λήψη γράφει ξανά τη λίστα και την αφαιρεί όταν δεν λείπει τίποτα. Ένα κανάλι της μπορεί παρ' όλα αυτά να έχει picon: δικό σας, picon κειμένου ή από παλαιότερο σετ."
 
 #, python-format
 msgid "The channels without picon are listed in %s"
@@ -2112,6 +2152,9 @@ msgstr "Τα μεγαλύτερα γράμματα, ως προς το ύψος 
 
 msgid "The last result of More > Check the picons: for every channel why the image shows no picon."
 msgstr "Το τελευταίο αποτέλεσμα του Περισσότερα > Έλεγχος των picons: για κάθε κανάλι γιατί το image δεν δείχνει picon."
+
+msgid "The list is empty."
+msgstr "Η λίστα είναι κενή."
 
 #, python-format
 msgid "The list of all channels: %s"
@@ -2292,6 +2335,9 @@ msgstr "Τιρκουάζ"
 msgid "Two corners"
 msgstr "Δύο γωνίες"
 
+msgid "UTF-8 name = reference"
+msgstr "Όνομα UTF-8 = αναφορά"
+
 #, python-format
 msgid "Unchanged: %d"
 msgstr "Αμετάβλητα: %d"
@@ -2359,8 +2405,11 @@ msgstr "Όνομα VTi"
 msgid "VTi name format"
 msgstr "Μορφή ονομάτων VTi"
 
-msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp."
-msgstr "Έκδοση, άδεια και πηγή του πρόσθετου· ο δέκτης, οι φάκελοι picon με τα picons και τον ελεύθερο χώρο τους και οι ρυθμίσεις· οι αναφορές: log αποσφαλμάτωσης, τελευταίος έλεγχος picon, κανάλια χωρίς picon, αλλαγές και τακτοποιήσεις, σετ και δικές σας πηγές. ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: οι σελίδες, ΚΙΤΡΙΝΟ: άλλη αναφορά, ΠΡΑΣΙΝΟ: όλα σε ένα αρχείο κειμένου (για ανάρτηση σε φόρουμ), δίπλα στο αρχείο log, αλλιώς /tmp."
+msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings. LEFT / RIGHT: the pages, GREEN: this and all reports into one text file (for a forum post), next to the log file, else /tmp."
+msgstr "Έκδοση, άδεια και πηγή του πρόσθετου· ο δέκτης, οι φάκελοι picon με τα picons και τον ελεύθερο χώρο τους και οι ρυθμίσεις. ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ: οι σελίδες, ΠΡΑΣΙΝΟ: αυτά και όλες οι αναφορές σε ένα αρχείο κειμένου (για ανάρτηση σε φόρουμ), δίπλα στο αρχείο log, αλλιώς /tmp."
+
+msgid "View"
+msgstr "Προβολή"
 
 msgid "Vignette"
 msgstr "Βινιέτα"
@@ -2373,6 +2422,9 @@ msgstr "Βιολετί"
 
 msgid "When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."
 msgstr "Όταν το ίδιο σετ υπάρχει ήδη στον φάκελο, τα αμετάβλητα picon απλώς ελέγχονται με τον διακομιστή, χωρίς νέα λήψη."
+
+msgid "Which UTF-8 name belongs to which service reference, for the DVB channels: the format picons/picons uses, to build picon sets of your own. The CSV file has the same for a spreadsheet."
+msgstr "Ποιο όνομα UTF-8 ανήκει σε ποια αναφορά υπηρεσίας, για τα κανάλια DVB: η μορφή που χρησιμοποιεί το picons/picons, για να φτιάξετε δικά σας σετ picon. Το αρχείο CSV έχει τα ίδια για υπολογιστικό φύλλο."
 
 msgid "Which one is kept?"
 msgstr "Ποιο διατηρείται;"
@@ -2603,8 +2655,8 @@ msgstr "άγνωστο είδος αρχείου"
 msgid "upper case"
 msgstr "κεφαλαία"
 
-msgid "utf8-picon-list.txt: UTF-8 name=reference of the DVB channels."
-msgstr "utf8-picon-list.txt: όνομα UTF-8=αναφορά των καναλιών DVB."
+msgid "utf8-picon-list (.txt, .csv): UTF-8 name=reference of the DVB channels."
+msgstr "utf8-picon-list (.txt, .csv): όνομα UTF-8=αναφορά των καναλιών DVB."
 
 msgid "very small"
 msgstr "πολύ μικρό"

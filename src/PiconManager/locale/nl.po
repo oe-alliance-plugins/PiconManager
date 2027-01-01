@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 22:14+0100\n"
+"POT-Creation-Date: 2027-01-01 23:01+0100\n"
 "PO-Revision-Date: 2026-10-07 20:14+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -181,6 +181,16 @@ msgstr "Alle zenders"
 msgid "All channels / only without picon / only odd picons"
 msgstr "Alle zenders / alleen zonder picon / alleen afwijkende picons"
 
+msgid "All lists and reports of the plugin in one place, each one explained: the channels with and without picon, what the last download did not find, the last picon check, the debug log, the changes and the sets. View them, create new lists of the channels and delete old ones."
+msgstr "Alle lijsten en rapporten van de plugin op één plek, elk met uitleg: de zenders met en zonder picon, wat de laatste download niet vond, de laatste piconcontrole, het debuglog, de wijzigingen en de sets. Bekijken, nieuwe lijsten van de zenders maken en oude verwijderen."
+
+#, python-format
+msgid "All lists of %s"
+msgstr "Alle lijsten van %s"
+
+msgid "All older lists"
+msgstr "Alle oudere lijsten"
+
 #, python-format
 msgid "All picons: %d"
 msgstr "Alle picons: %d"
@@ -342,11 +352,20 @@ msgstr "Zenders van de boeketten"
 msgid "Channels sharing a picon get a link to one file instead of a copy each."
 msgstr "Zenders met dezelfde picon krijgen een link naar één bestand in plaats van elk een kopie."
 
+msgid "Channels that get no file name in the chosen name format, or the same one as another channel. Empty when the names are as in the picon folder."
+msgstr "Zenders die in de gekozen naamindeling geen bestandsnaam krijgen, of dezelfde als een andere zender. Leeg als de namen zijn zoals in de piconmap."
+
 msgid "Channels the parental control hides in the channel list get picons too."
 msgstr "Zenders die het kinderslot in de zenderlijst verbergt, krijgen ook picons."
 
-msgid "Channels without picon"
-msgstr "Zenders zonder picon"
+msgid "Channels with picon"
+msgstr "Zenders met picon"
+
+msgid "Channels without a file name of their own"
+msgstr "Zenders zonder eigen bestandsnaam"
+
+msgid "Channels without picon in the folder"
+msgstr "Zenders zonder picon in de map"
 
 #, python-format
 msgid "Channels without picon: %d"
@@ -449,6 +468,9 @@ msgstr "Kan %s niet schrijven"
 msgid "Cream"
 msgstr "Crème"
 
+msgid "Create lists"
+msgstr "Lijsten maken"
+
 msgid "Create text picons:"
 msgstr "Tekstpicons maken:"
 
@@ -532,6 +554,9 @@ msgstr "Picon van de zender verwijderen"
 #, python-format
 msgid "Delete the style \"%s\"?"
 msgstr "De stijl \"%s\" verwijderen?"
+
+msgid "Delete this list?"
+msgstr "Deze lijst verwijderen?"
 
 #, python-brace-format
 msgid "Deleted: {}"
@@ -631,6 +656,12 @@ msgstr "Elke zender heeft een picon."
 
 msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
 msgstr "Elke zender van de favorietenlijsten met zijn picon: zonder picon in rood, eigen picons in blauw (downloads behouden ze). Picons kopiëren, invoegen en verwijderen, de laatste wijzigingen ongedaan maken. EPG: gegroepeerd per favorietenlijst, CH+ / CH-: volgende favorietenlijst. 0: rasterweergave. Geel: alleen zonder picon of alleen afwijkende picons. OK: volgende zender zonder picon. MENU: de picon in alle bronnen zoeken, piconstijl voor één picon, eigen afbeelding, markering als eigen picon, tekstpicons, IPTV-logo's, naar favorietenlijst gaan, zender zoeken."
+
+msgid "Every channel with a picon in the picon folder: the name of the file, orbital position, TV or radio, bouquet and service reference."
+msgstr "Alle zenders met een picon in de piconmap: bestandsnaam, orbitale positie, tv of radio, favorietenlijst en servicereferentie."
+
+msgid "Every channel without a picon in the picon folder, with the name the file needs: to look for the picons or to make them. IPTV channels are in it too."
+msgstr "Alle zenders zonder picon in de piconmap, met de naam die het bestand nodig heeft: om de picons te zoeken of te maken. IPTV-zenders staan er ook in."
 
 msgid "Every kind of picon folder is there once: nothing to merge."
 msgstr "Elke soort piconmap is er maar één keer: niets samen te voegen."
@@ -869,8 +900,8 @@ msgstr "In de submap \"removed\""
 msgid "Include channels hidden by parental control:"
 msgstr "Door kinderslot verborgen zenders meenemen:"
 
-msgid "Info: plugin, system, reports"
-msgstr "Info: plugin, systeem, rapporten"
+msgid "Info: plugin, system"
+msgstr "Info: plugin, systeem"
 
 msgid "Insert picon"
 msgstr "Picon invoegen"
@@ -967,6 +998,9 @@ msgstr "Koppelingen verwijderd: %d"
 
 msgid "List view"
 msgstr "Lijstweergave"
+
+msgid "Lists and reports"
+msgstr "Lijsten en rapporten"
 
 msgid "Lists of the channels"
 msgstr "Lijsten van de zenders"
@@ -1279,11 +1313,17 @@ msgstr "Niet genoeg vrije ruimte in %s."
 msgid "Not everything could be put back:"
 msgstr "Niet alles kon worden teruggezet:"
 
+msgid "Not found in the last download"
+msgstr "Niet gevonden bij de laatste download"
+
 msgid "Not older than X days:"
 msgstr "Niet ouder dan X dagen:"
 
 msgid "Not older than X days: "
 msgstr "Niet ouder dan X dagen: "
+
+msgid "Not there yet: GREEN writes the lists of the channels."
+msgstr "Nog niet aanwezig: GROEN maakt de lijsten van de zenders."
 
 #, python-format
 msgid "Not used (not on this receiver, the default instead): %s"
@@ -1324,6 +1364,9 @@ msgstr "Alleen lijsten van de zenders: geen picons, alleen welke zenders een pic
 
 msgid "Only odd picons"
 msgstr "Alleen afwijkend"
+
+msgid "Only this list"
+msgstr "Alleen deze lijst"
 
 msgid "Only without picon"
 msgstr "Alleen zonder picon"
@@ -1678,9 +1721,6 @@ msgstr "De picon van %s vervangen door het logo van de IPTV-zender?"
 #, python-format
 msgid "Replace the style \"%s\"?"
 msgstr "De stijl \"%s\" vervangen?"
-
-msgid "Reports"
-msgstr "Rapporten"
 
 msgid "Rest: the newer one"
 msgstr "Rest: de nieuwere"
@@ -2040,8 +2080,8 @@ msgstr "De zenders die bij de laatste zoekactie zijn gevonden, krijgen geen pico
 msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
 msgstr "De zenders van de favorietenlijsten, of alle tv- en radiozenders die de ontvanger kent, ook die in geen enkele favorietenlijst (na een zenderzoekactie al gauw duizenden)."
 
-msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
-msgstr "De zenders waarvoor de laatste volledige download geen picon vond (piconmap van de plugin)."
+msgid "The channels the set of the last complete download had no picon for. Every complete download writes the list again and removes it when nothing is missing. A channel in it can have a picon all the same: one of your own, a text picon or one of an earlier set."
+msgstr "De zenders waarvoor de set van de laatste volledige download geen picon had. Elke volledige download schrijft de lijst opnieuw en verwijdert hem als er niets ontbreekt. Een zender in de lijst kan toch een picon hebben: een eigen picon, een tekstpicon of een picon uit een eerdere set."
 
 #, python-format
 msgid "The channels without picon are listed in %s"
@@ -2113,6 +2153,9 @@ msgstr "De grootste letters, ten opzichte van de piconhoogte: een korte naam wor
 
 msgid "The last result of More > Check the picons: for every channel why the image shows no picon."
 msgstr "Het laatste resultaat van Meer > Picons controleren: per zender waarom de image geen picon toont."
+
+msgid "The list is empty."
+msgstr "De lijst is leeg."
 
 #, python-format
 msgid "The list of all channels: %s"
@@ -2293,6 +2336,9 @@ msgstr "Turquoise"
 msgid "Two corners"
 msgstr "Twee hoeken"
 
+msgid "UTF-8 name = reference"
+msgstr "UTF-8-naam = referentie"
+
 #, python-format
 msgid "Unchanged: %d"
 msgstr "Ongewijzigd: %d"
@@ -2360,8 +2406,11 @@ msgstr "VTi-naam"
 msgid "VTi name format"
 msgstr "VTi-naamformaat"
 
-msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp."
-msgstr "Versie, licentie en bron van de plugin; de ontvanger, de piconmappen met hun picons en vrije ruimte en de instellingen; de rapporten: debuglog, laatste piconcontrole, zenders zonder picon, wijzigingen en opruimacties, sets en eigen bronnen. LINKS / RECHTS: de pagina's, GEEL: een ander rapport, GROEN: alles in één tekstbestand (voor een forumbericht), naast het logbestand, anders /tmp."
+msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings. LEFT / RIGHT: the pages, GREEN: this and all reports into one text file (for a forum post), next to the log file, else /tmp."
+msgstr "Versie, licentie en bron van de plugin; de ontvanger, de piconmappen met hun picons en vrije ruimte en de instellingen. LINKS / RECHTS: de pagina's, GROEN: dit en alle rapporten in één tekstbestand (voor een forumbericht), naast het logbestand, anders /tmp."
+
+msgid "View"
+msgstr "Bekijken"
 
 msgid "Vignette"
 msgstr "Vignet"
@@ -2374,6 +2423,9 @@ msgstr "Violet"
 
 msgid "When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."
 msgstr "Staat dezelfde set al in de map, dan worden ongewijzigde picons alleen met de server vergeleken en niet opnieuw geladen."
+
+msgid "Which UTF-8 name belongs to which service reference, for the DVB channels: the format picons/picons uses, to build picon sets of your own. The CSV file has the same for a spreadsheet."
+msgstr "Welke UTF-8-naam bij welke servicereferentie hoort, voor de DVB-zenders: de indeling van picons/picons, om eigen piconsets te maken. Het CSV-bestand bevat hetzelfde voor een spreadsheet."
 
 msgid "Which one is kept?"
 msgstr "Welke blijft behouden?"
@@ -2604,8 +2656,8 @@ msgstr "onbekend soort archief"
 msgid "upper case"
 msgstr "hoofdletters"
 
-msgid "utf8-picon-list.txt: UTF-8 name=reference of the DVB channels."
-msgstr "utf8-picon-list.txt: UTF-8-naam=referentie van de DVB-zenders."
+msgid "utf8-picon-list (.txt, .csv): UTF-8 name=reference of the DVB channels."
+msgstr "utf8-picon-list (.txt, .csv): UTF-8-naam=referentie van de DVB-zenders."
 
 msgid "very small"
 msgstr "erg klein"

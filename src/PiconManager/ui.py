@@ -21,7 +21,7 @@
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
-from csv import writer as csvWriter
+from csv import reader as csvReader, writer as csvWriter
 from datetime import date
 from difflib import SequenceMatcher
 from io import StringIO
@@ -2534,8 +2534,10 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 			(_("Update the picon folders now"), self.updateFoldersNow,
 				_("Every picon folder the plugin downloaded a set into gets the new and changed picons of its set, in its picon style (several picon folders of openATV each with its own set). The Scheduler (Menu > Timers > Scheduler) does it regularly: function \"PiconManager: update the picon folders\".")),
 			None,
-			(_("Info: plugin, system, reports"), self.showInfo,
-				_("Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp.")),
+			(_("Lists and reports"), self.showLists,
+				_("All lists and reports of the plugin in one place, each one explained: the channels with and without picon, what the last download did not find, the last picon check, the debug log, the changes and the sets. View them, create new lists of the channels and delete old ones.")),
+			(_("Info: plugin, system"), self.showInfo,
+				_("Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings. LEFT / RIGHT: the pages, GREEN: this and all reports into one text file (for a forum post), next to the log file, else /tmp.")),
 		]
 		self.session.openWithCallback(lambda function=None: function and function(), PiconMoreScreen, choices)
 
@@ -2693,8 +2695,19 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 			return _("Picons backed up: %(saved)d\nErrors: %(failed)d") % result + "\n" + result["path"]
 		self.runFolderJob(_("Back up the picons"), 0, job, finished, tag="backup")
 
-	def startLists(self, folder, target):
-		"""Only the lists of the channels with and without picon, no picons."""
+	def showLists(self, newest=False):
+		if not self.closed and self.folderReady():
+			self.session.openWithCallback(self.listsClosed, PiconListsScreen, self.piconfolder, newest)
+
+	def listsClosed(self, create=False):
+		"""GREEN in the lists and reports: the options of the lists, then the lists with the new ones."""
+		if create:
+			target = config.plugins.piconmanager.backup_path
+			self.session.openWithCallback(lambda start=False: self.startLists(self.piconfolder, target.value.rstrip("/") or "/", lambda result: self.showLists(True))
+				if start else self.showLists(), PiconBackupScreen, self.piconfolder, True)
+
+	def startLists(self, folder, target, then=None):
+		"""Only the lists of the channels with and without picon, no picons. then: see runFolderJob."""
 		pm = config.plugins.piconmanager
 		channels = allChannels() if pm.backup_channels.value == "all" else overviewChannels()
 		names, listFormat = pm.backup_names.value, pm.backup_listformat.value
@@ -2702,11 +2715,12 @@ class PiconManagerScreen(Screen, HelpableScreen, PiconDownloadEngine):
 		def job(progress, cancelled):
 			rows, files = folderChannelPicons(folder, channels)
 			lists = backupPlan(rows, files, names, "channels", listFormat)[1]
-			return {"path": writeLists(lists, target), "channels": len(rows), "missing": sum(1 for x in rows if not x[3])}
+			log(f"lists of {len(rows)} channels")
+			return {"path": writeLists(lists, target), "channels": len(rows), "missing": sum(1 for x in rows if not x[3]), "names": sorted(lists)}
 
 		def finished(result):
 			return _("Channels: %d, without picon: %d") % (result["channels"], result["missing"]) + "\n" + result["path"]
-		self.runFolderJob(_("Lists of the channels"), 0, job, finished, tag="channel lists")
+		self.runFolderJob(_("Lists of the channels"), 0, job, finished, then, tag="channel lists")
 
 	def showLoad(self):
 		"""Load / restore: the backups and archives of the backup folder, the own sources, another folder, add or
@@ -7735,7 +7749,7 @@ class PiconMoreScreen(Screen):
 	"""The BLUE "More" menu like the settings: the functions on the left, the explanation of the selected one on the
 	right; closes with the function to run."""
 	skin = ScaledSkin(screenHeader("PiconManagerMore", "More") + """
-		<widget name="list" position="20,54" size="600,544" itemHeight="32" font="Regular;22" transparent="1" scrollbarMode="showOnDemand" />
+		<widget name="list" position="20,54" size="600,570" itemHeight="30" font="Regular;22" transparent="1" scrollbarMode="showOnDemand" />
 		<widget name="help" position="640,74" size="500,520" font="Regular;22" foregroundColor="#00f8f2e6" transparent="1" />
 """ + colorButtons(652, ("red", "green")) + """
 	</screen>""")
@@ -7744,7 +7758,7 @@ class PiconMoreScreen(Screen):
 
 	def __init__(self, session, choices, title=None):
 		Screen.__init__(self, session)
-		self.choices = choices  # (text, function, explanation); None: a line between the groups (never selected)
+		self.choices = choices  # (text, function, explanation); None: a line between the groups, without function: a heading (both never selected)
 		self.lastIndex = 0
 		self.setTitle(title or _("More"))
 		self["list"] = MenuList([x[0] if x else self.SEPARATOR for x in choices])
@@ -7760,10 +7774,13 @@ class PiconMoreScreen(Screen):
 		self["list"].onSelectionChanged.append(self.selectionChanged)
 		self.onLayoutFinish.append(self.showDescription)
 
+	def selectable(self, index):
+		return 0 <= index < len(self.choices) and bool(self.choices[index] and self.choices[index][1])
+
 	def selectionChanged(self):
-		"""A line between the groups is passed over in the direction the cursor went."""
+		"""A line between the groups or a heading is passed over in the direction the cursor went."""
 		index = self["list"].getSelectedIndex()
-		if 0 <= index < len(self.choices) and self.choices[index] is None:
+		if 0 <= index < len(self.choices) and not self.selectable(index):
 			target = stepOver(index, self.lastIndex, len(self.choices))
 			self.lastIndex = index
 			self["list"].moveToIndex(target)  # calls this again
@@ -7778,7 +7795,7 @@ class PiconMoreScreen(Screen):
 
 	def select(self):
 		index = self["list"].getSelectedIndex()
-		if 0 <= index < len(self.choices) and self.choices[index]:
+		if self.selectable(index):
 			self.close(self.choices[index][1])
 
 
@@ -7786,8 +7803,8 @@ INFO_SOURCE = "https://github.com/oe-alliance-plugins/PiconManager"
 INFO_LICENSE = "GNU General Public License v3 (GPLv3)"
 INFO_HISTORY = "einfall & schomi, shadowrider & NaseDC, Oberhesse, jbleyel, MrServo, Lululla, Masta2002"
 INFO_SETS = ("picons.vuplus-support.org", "picons/picons (PiconBrowser)", "PiconsUpdater", "OwnerPlugins/logos")
-REPORT_TAIL = 96 * 1024  # bytes of a log or report file the info screen shows (the end of it)
-SUPPORT_TAIL = 512 * 1024  # and the support file takes
+REPORT_TAIL = 96 * 1024  # bytes of a report the support file takes (the end of it)
+SUPPORT_TAIL = 512 * 1024  # and of the log
 SUPPORT_FILE = "piconmanager-info.txt"
 CHECK_FILE = "piconmanager-check.txt"
 
@@ -7838,41 +7855,121 @@ def folderLine(path):
 	return text + (f", {_('free: %s') % formatBytes(free)}" if free is not None else "")
 
 
+class PiconReports:
+	"""The reports of the plugin, for the info screen (its text file) and "Lists and reports"."""
+	KEYS = ("missing", "check", "log", "changes", "sets")
+
+	@staticmethod
+	def name(key):
+		return {"missing": _("Not found in the last download"), "check": _("Check the picons"), "log": _("Debug log"),
+			"changes": _("Changes"), "sets": _("Sets and sources")}[key]
+
+	@staticmethod
+	def description(key):
+		return {
+			"missing": _("The channels the set of the last complete download had no picon for. Every complete download writes the list again and removes it when nothing is missing. A channel in it can have a picon all the same: one of your own, a text picon or one of an earlier set."),
+			"check": _("The last result of More > Check the picons: for every channel why the image shows no picon."),
+			"log": _("The end of the debug log of the plugin (downloads with times, settings, errors). Switch it on in the settings (MENU): \"Debug log\"."),
+			"changes": _("The changes of the bouquet picon editor undo can take back, and the merges and moves of More > Tidy up the picon folders."),
+			"sets": _("The sets of the picon folder with their bouquets and picon style, and the own sources of Load / restore picons.")}[key]
+
+	@staticmethod
+	def path(key, folder):
+		"""The file of a report, "" for those the plugin puts together when they are shown."""
+		return {"missing": dataPath(folder, MISSING_FILE), "check": join(reportFolder(), CHECK_FILE), "log": logFile()}.get(key, "")
+
+	@staticmethod
+	def emptyText(key):
+		"""Why the file of a report is not there."""
+		if key == "log":
+			text = _("The debug log is empty.")
+			if not logFile():
+				text = _("The debug log goes into the enigma2 log.") if logTarget() else _("The debug log is off. Switch it on in the settings (MENU): \"Debug log\".")
+		elif key == "check":
+			text = _("No report yet: More > Check the picons writes it.")
+		else:
+			text = _("No list: the last complete download found a picon for every channel (or there was none yet).")
+		return text
+
+	@classmethod
+	def text(cls, key, folder, size=REPORT_TAIL):
+		if key == "changes":
+			return cls.changesText(folder)
+		if key == "sets":
+			return cls.setsText(folder)
+		path = cls.path(key, folder)
+		text = fileTail(path, size) if path else ""
+		return f"{path}\n\n{text}" if text else cls.emptyText(key)
+
+	@staticmethod
+	def changesText(folder):
+		lines = [f"{_('Bouquet picon editor')} ({folder}):"]
+		journal = readJournal(folder)
+		for change in reversed(journal):
+			with suppress(TypeError, ValueError, OSError, OverflowError):
+				when = strftime("%Y-%m-%d %H:%M:%S", localtime(float(change.get("time", 0))))
+				lines.append(f"  {when}  {change.get('label', '')}  ({_('Files: %d') % len(change.get('files', []))})")
+		if not journal:
+			lines.append(f"  {_('none')}")
+		lines += ["", f"{_('Tidy up the picon folders')}:"]
+		records = readRecords()
+		for record in records:
+			sources = ", ".join(f"{x[0]} -> {x[1]}" for x in record.get("sources", []))
+			kind = _("Moved") if record.get("move") else _("Merged")
+			lines.append(f"  {stampText(record['stamp'])}  {kind}: {record['target']}")
+			lines.append(f"    {_('Picons copied: %d') % (len(record.get('copied', [])) + len(record.get('links', [])))}, {_('Picons replaced: %d') % len(record.get('replaced', []))}")
+			if sources:
+				lines.append(f"    {sources}")
+		if not records:
+			lines.append(f"  {_('none')}")
+		return "\n".join(lines)
+
+	@staticmethod
+	def setsText(folder):
+		lines = [f"{_('Sets of the picon folder')} ({folder}):"]
+		sets = folderSets(folder)
+		for entry in reversed(sets):
+			fields = entry.get("name", "").split(" | ")
+			style = parseStyleTag(entry.get("url", ""))[1]
+			lines.append(f"  {entry.get('loaded', '')}  {' | '.join(fields[1:] or fields)}")
+			lines.append(f"    {_('Bouquets:')} {bouquetNames(entry.get('bouquets', []))}")
+			lines.append(f"    {_('Picon style:')} {styleSummary(style)}")
+		if not sets:
+			lines.append(f"  {_('none')}")
+		lines += ["", f"{_('Own sources')} ({SOURCES_FILE}):"]
+		entries = sourceEntries()
+		lines += [f"  {name + ': ' if name else ''}{source}" for source, name in entries] or [f"  {_('none')}"]
+		return "\n".join(lines)
+
+
 class PiconInfoScreen(Screen):
-	"""More > Info: the plugin, the receiver and the picon folders, the reports (debug log, picon check, channels
-	without picon, changes, sets and sources) on pages LEFT / RIGHT; GREEN writes them into one file for a forum post."""
+	"""More > Info: the plugin, the receiver and the picon folders on pages LEFT / RIGHT; GREEN writes them and the
+	reports (PiconReports) into one file for a forum post."""
 	closed = True  # see PiconManagerScreen.closed
 	skin = ScaledSkin(screenHeader("PiconManagerInfo", "Info") + """
 		<widget name="text" position="20,60" size="1120,580" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" scrollbarMode="showOnDemand" />
-""" + colorButtons(652, ("red", "green", "yellow", "blue"), step=225, widths=(180,), widgets=("yellow", "blue")) + """
+""" + colorButtons(652, ("red", "green")) + """
 		<ePixmap position="920,653" size="47,30" zPosition="3" pixmap="{pic}button_leftright.png" scale="1" transparent="1" alphatest="blend" />
 		<widget name="key_leftright" position="972,652" size="178,31" font="Regular;20" transparent="1" zPosition="3" valign="center" noWrap="1" />
 	</screen>""")
 
-	PAGES = 3
+	PAGES = 2
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
 		self.skinName = "PiconManagerInfo"
 		self.page = 0
-		self.report = "log"
 		self.systemText = ""
 		self.closed = False
 		self["text"] = ScrollLabel()
 		self["key_red"] = Label(_("Close"))
 		self["key_green"] = Label(_("Save"))
-		self["key_yellow"] = Label()
-		self["ring_yellow"] = Pixmap()
-		self["key_blue"] = Label()
-		self["ring_blue"] = Pixmap()
 		self["key_leftright"] = Label(_("Page"))
 		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions"], {
 			"ok": self.close,
 			"cancel": self.close,
 			"red": self.close,
 			"green": self.save,
-			"yellow": self.chooseReport,
-			"blue": self.clearLog,
 			"up": self.pageUp,
 			"down": self.pageDown,
 			"left": self.previousPage,
@@ -7892,7 +7989,7 @@ class PiconInfoScreen(Screen):
 	# pages
 
 	def pageNames(self):
-		return (_("About"), _("System"), self.reportName(self.report))
+		return (_("About"), _("System"))
 
 	def nextPage(self):
 		self.page = (self.page + 1) % self.PAGES
@@ -7910,31 +8007,7 @@ class PiconInfoScreen(Screen):
 
 	def showPage(self):
 		self.setTitle(f"{self.pageNames()[self.page]} ({self.page + 1}/{self.PAGES})")
-		reports = self.page == 2
-		self["key_yellow"].setText(_("Reports") if reports else "")
-		(self["ring_yellow"].show if reports else self["ring_yellow"].hide)()
-		clear = reports and self.report == "log" and bool(logFile())
-		self["key_blue"].setText(_("Clear log") if clear else "")
-		(self["ring_blue"].show if clear else self["ring_blue"].hide)()
-		if self.page == 0:
-			self["text"].setText(self.aboutText())
-		elif self.page == 1:
-			self["text"].setText(self.systemText or _("Please wait..."))
-		else:
-			self.setText(self.reportText(self.report), self.report == "log")
-
-	def setText(self, text, bottom=False):
-		"""The text, with bottom its end in view (the newest lines of the log); images whose ScrollLabel has no
-		showBottom go to the last page."""
-		if not bottom:
-			self["text"].setText(text)
-			return
-		try:
-			self["text"].setText(text, showBottom=True)
-		except TypeError:
-			self["text"].setText(text)
-			with suppress(Exception):
-				self["text"].lastPage()
+		self["text"].setText(self.aboutText() if self.page == 0 else self.systemText or _("Please wait..."))
 
 	# about
 
@@ -7985,119 +8058,16 @@ class PiconInfoScreen(Screen):
 		if self.page == 1:
 			self["text"].setText(self.systemText)
 
-	# reports
-
-	REPORTS = ("log", "check", "missing", "changes", "sets")
-
-	def reportName(self, key):
-		return {"log": _("Debug log"), "check": _("Check the picons"), "missing": _("Channels without picon"),
-			"changes": _("Changes"), "sets": _("Sets and sources")}[key]
-
-	def chooseReport(self):
-		if self.page != 2:
-			return
-		helps = {"log": _("The end of the debug log of the plugin (downloads with times, settings, errors). Switch it on in the settings (MENU): \"Debug log\"."),
-			"check": _("The last result of More > Check the picons: for every channel why the image shows no picon."),
-			"missing": _("The channels the last complete download found no picon for (picon folder of the plugin)."),
-			"changes": _("The changes of the bouquet picon editor undo can take back, and the merges and moves of More > Tidy up the picon folders."),
-			"sets": _("The sets of the picon folder with their bouquets and picon style, and the own sources of Load / restore picons.")}
-		choices = [(self.reportName(x), lambda key=x: key, helps[x]) for x in self.REPORTS]
-		self.session.openWithCallback(self.reportChosen, PiconMoreScreen, choices, _("Reports"))
-
-	def reportChosen(self, function=None):
-		if callable(function):
-			self.report = function()
-			self.showPage()
-
-	def reportText(self, key):
-		folder = piconFolder()
-		if key == "log":
-			target = logTarget()
-			if not target:
-				return _("The debug log is off. Switch it on in the settings (MENU): \"Debug log\".")
-			if target == CONSOLE:
-				return _("The debug log goes into the enigma2 log.")
-			text = fileTail(target, REPORT_TAIL)
-			return f"{target}\n\n{text}" if text else _("The debug log is empty.")
-		if key == "check":
-			path = join(reportFolder(), CHECK_FILE)
-			text = fileTail(path, REPORT_TAIL)
-			return f"{path}\n\n{text}" if text else _("No report yet: More > Check the picons writes it.")
-		if key == "missing":
-			path = dataPath(folder, MISSING_FILE)
-			text = fileTail(path, REPORT_TAIL)
-			return f"{path}\n\n{text}" if text else _("No list: the last complete download found a picon for every channel (or there was none yet).")
-		if key == "changes":
-			return self.changesText(folder)
-		return self.setsText(folder)
-
-	@staticmethod
-	def changesText(folder):
-		lines = [f"{_('Bouquet picon editor')} ({folder}):"]
-		journal = readJournal(folder)
-		for change in reversed(journal):
-			with suppress(TypeError, ValueError, OSError, OverflowError):
-				when = strftime("%Y-%m-%d %H:%M:%S", localtime(float(change.get("time", 0))))
-				lines.append(f"  {when}  {change.get('label', '')}  ({_('Files: %d') % len(change.get('files', []))})")
-		if not journal:
-			lines.append(f"  {_('none')}")
-		lines += ["", f"{_('Tidy up the picon folders')}:"]
-		records = readRecords()
-		for record in records:
-			sources = ", ".join(f"{x[0]} -> {x[1]}" for x in record.get("sources", []))
-			kind = _("Moved") if record.get("move") else _("Merged")
-			lines.append(f"  {stampText(record['stamp'])}  {kind}: {record['target']}")
-			lines.append(f"    {_('Picons copied: %d') % (len(record.get('copied', [])) + len(record.get('links', [])))}, {_('Picons replaced: %d') % len(record.get('replaced', []))}")
-			if sources:
-				lines.append(f"    {sources}")
-		if not records:
-			lines.append(f"  {_('none')}")
-		return "\n".join(lines)
-
-	@staticmethod
-	def setsText(folder):
-		lines = [f"{_('Sets of the picon folder')} ({folder}):"]
-		sets = folderSets(folder)
-		for entry in reversed(sets):
-			fields = entry.get("name", "").split(" | ")
-			style = parseStyleTag(entry.get("url", ""))[1]
-			lines.append(f"  {entry.get('loaded', '')}  {' | '.join(fields[1:] or fields)}")
-			lines.append(f"    {_('Bouquets:')} {bouquetNames(entry.get('bouquets', []))}")
-			lines.append(f"    {_('Picon style:')} {styleSummary(style)}")
-		if not sets:
-			lines.append(f"  {_('none')}")
-		lines += ["", f"{_('Own sources')} ({SOURCES_FILE}):"]
-		entries = sourceEntries()
-		lines += [f"  {name + ': ' if name else ''}{source}" for source, name in entries] or [f"  {_('none')}"]
-		return "\n".join(lines)
-
 	# keys
-
-	def clearLog(self):
-		target = logFile()
-		if self.page != 2 or self.report != "log" or not target:
-			return
-		self.session.openWithCallback(self.clearLogNow, MessageBox, _("Clear the debug log?") + f"\n{target}", MessageBox.TYPE_YESNO, default=False)
-
-	def clearLogNow(self, answer):
-		target = logFile()
-		if not answer or not target:
-			return
-		for path in (target, f"{target}.1"):
-			with suppress(OSError):
-				remove(path)
-		log(f"===== PiconManager {pversion} | {imageInfo()} | Python {python_version()} =====")
-		self.showPage()
 
 	def save(self):
 		"""About, system and every report into one text file (for a forum post)."""
 		path = join(reportFolder(), SUPPORT_FILE)
 		parts = [f"PiconManager {pversion} - {strftime('%Y-%m-%d %H:%M')}", self.aboutText(), self.systemText or ""]
-		for key in self.REPORTS:
-			text = self.reportText(key)
-			if key == "log" and logFile():
-				text = fileTail(logFile(), SUPPORT_TAIL) or text
-			parts.append(f"===== {self.reportName(key)} =====\n{text}")
+		folder = piconFolder()
+		for key in PiconReports.KEYS:
+			text = PiconReports.text(key, folder, SUPPORT_TAIL if key == "log" else REPORT_TAIL)
+			parts.append(f"===== {PiconReports.name(key)} =====\n{text}")
 		try:
 			with open(path, "w", encoding="utf-8") as f:
 				f.write("\n\n".join(parts) + "\n")
@@ -8107,8 +8077,270 @@ class PiconInfoScreen(Screen):
 		self.session.open(MessageBox, _("Saved: %s") % path, MessageBox.TYPE_INFO, timeout=10)
 
 
+class PiconTextScreen(Screen):
+	"""A list or report: a row a line, the whole selected line below the list. Of a CSV file a row shows the first two
+	columns, below are all of them with their names. Files are read in a thread (9000 channels)."""
+	closed = True  # see PiconManagerScreen.closed
+	skin = ScaledSkin(screenHeader("PiconManagerText", "List", showTitle=False) + """
+		<widget source="Title" render="Label" position="480,8" size="660,45" font="Regular;28" foregroundColor="#00fba207" halign="right" valign="center" noWrap="1" transparent="1" zPosition="3" />
+		<widget name="path" position="20,8" size="450,45" font="Regular;18" foregroundColor="#00f8f2e6" transparent="1" valign="center" />
+		<widget name="list" position="20,60" size="1120,448" itemHeight="28" font="Regular;20" transparent="1" scrollbarMode="showOnDemand" />
+		<widget name="line" position="20,520" size="1120,120" font="Regular;20" foregroundColor="#00f8f2e6" transparent="1" />
+""" + colorButtons(652, ("red",)) + """
+		<widget name="count" position="840,652" size="300,31" font="Regular;20" foregroundColor="#00fba207" transparent="1" halign="right" valign="center" noWrap="1" />
+	</screen>""")
+
+	MAX_BYTES = 8 * 1024 ** 2
+
+	def __init__(self, session, title, path="", text="", bottom=False):
+		Screen.__init__(self, session)
+		self.skinName = "PiconManagerText"
+		self.closed = False
+		self.path = path
+		self.text = text
+		self.bottom = bottom  # the newest lines of a log are the last ones
+		self.lines = []  # the text below the list for every row
+		self.setTitle(title)
+		self["path"] = Label(path)
+		self["list"] = MenuList([])
+		self["line"] = Label(_("Please wait..."))
+		self["count"] = Label()
+		self["key_red"] = Label(_("Close"))
+		self["actions"] = ActionMap(["OkCancelActions", "ColorActions"], {
+			"ok": self.close,
+			"cancel": self.close,
+			"red": self.close,
+		}, -1)
+		self["list"].onSelectionChanged.append(self.showLine)
+		self.onClose.append(self.setClosed)
+		self.onLayoutFinish.append(self.start)
+
+	def setClosed(self):
+		self.closed = True
+
+	def start(self):
+		threads.deferToThread(self.load).addCallbacks(self.loaded, lambda failure: self.loaded(([], [])))
+
+	def load(self):
+		text = (fileTail(self.path, self.MAX_BYTES) or "") if self.path else self.text
+		return self.csvRows(text) if self.path.endswith(".csv") else self.textRows(text, basename(self.path).startswith("picons-"))
+
+	@staticmethod
+	def csvRows(text):
+		text = text.lstrip("\ufeff")
+		delimiter = ";" if ";" in text.partition("\n")[0] else ","
+		rows = [x for x in csvReader(StringIO(text, newline=""), delimiter=delimiter) if x]
+		header = rows.pop(0) if rows else []
+		return ["   |   ".join(x[:2]) for x in rows], ["   |   ".join(f"{name}: {value}" for name, value in zip(header, x) if value) for x in rows]
+
+	@staticmethod
+	def textRows(text, columns=False):
+		"""columns: a list with aligned columns, they get a separator (the font of a skin has no fixed width)."""
+		lines = [x.replace("\t", "   ").rstrip() for x in text.splitlines()]
+		if columns:
+			lines = [sub(r" {2,}", "   |   ", x) for x in lines]
+		return lines, [x.strip() for x in lines]
+
+	def loaded(self, result):
+		if self.closed:
+			return
+		rows, self.lines = result
+		self["list"].setList(rows)
+		if self.bottom and rows:
+			self["list"].moveToIndex(len(rows) - 1)
+		self.showLine()
+
+	def showLine(self):
+		index = self["list"].getSelectedIndex()
+		found = 0 <= index < len(self.lines)
+		self["line"].setText(self.lines[index] if found else _("The list is empty."))
+		self["count"].setText(f"{index + 1} / {len(self.lines)}" if found else "")
+
+
+class PiconListsScreen(PiconMoreScreen):
+	"""More > Lists and reports: the reports of the plugin and the saved lists of the channels, each one explained on
+	the right like the functions of "More". OK shows one, BLUE deletes; GREEN closes with True: create lists."""
+	closed = True  # see PiconManagerScreen.closed
+	skin = ScaledSkin(screenHeader("PiconManagerLists", "Lists and reports") + """
+		<widget name="list" position="20,54" size="600,570" itemHeight="30" font="Regular;22" transparent="1" scrollbarMode="showOnDemand" />
+		<widget name="help" position="640,74" size="500,540" font="Regular;22" foregroundColor="#00f8f2e6" transparent="1" />
+""" + colorButtons(652, ("red", "green", "yellow", "blue"), widgets=("blue",)) + """
+	</screen>""")
+
+	def __init__(self, session, folder, newest=False):
+		self.closed = False
+		self.folder = folder
+		self.newest = newest  # lists just written: the cursor goes to them
+		self.runs = []  # savedLists()
+		PiconMoreScreen.__init__(self, session, self.reportEntries(), _("Lists and reports"))
+		self.skinName = "PiconManagerLists"
+		self["key_red"].setText(_("Close"))
+		self["key_green"].setText(_("Create lists"))
+		self["key_yellow"] = Label(_("View"))
+		self["key_blue"] = Label()
+		self["ring_blue"] = Pixmap()
+		self["actions"] = ActionMap(["OkCancelActions", "ColorActions"], {
+			"ok": self.view,
+			"cancel": self.close,
+			"red": self.close,
+			"green": self.create,
+			"yellow": self.view,
+			"blue": self.askDelete,
+		}, -1)
+		self.onClose.append(self.setClosed)
+		self.onLayoutFinish.append(self.load)
+
+	def setClosed(self):
+		self.closed = True
+
+	# entries: (text, (kind, key, path), explanation); kind "report" or "list"; (text, None, ""): a heading
+
+	@staticmethod
+	def fileText(path):
+		"""Time, size and path of a file, "" when it is not there."""
+		try:
+			info = stat(path)
+		except OSError:
+			return ""
+		return f"\n\n{strftime('%d.%m.%Y %H:%M', localtime(info.st_mtime))}, {formatBytes(info.st_size) if info.st_size >= 1024 else f'{info.st_size} B'}\n{path}"
+
+	def reportEntries(self):
+		entries = []
+		for key in PiconReports.KEYS:
+			path = PiconReports.path(key, self.folder)
+			text = PiconReports.description(key)
+			if key not in ("changes", "sets"):
+				text += self.fileText(path) or "\n\n" + PiconReports.emptyText(key)
+			entries.append((PiconReports.name(key), ("report", key, path), text))
+		return entries
+
+	@staticmethod
+	def listName(name):
+		kind, extension = name.rsplit(".", 1)
+		text = {"picons-found": _("Channels with picon"), "picons-missing": _("Channels without picon in the folder"),
+			"picons-no-name": _("Channels without a file name of their own"), "utf8-picon-list": _("UTF-8 name = reference")}[kind]
+		return f"{text} (CSV)" if extension == "csv" else text
+
+	@staticmethod
+	def listDescription(name):
+		return {
+			"picons-found": _("Every channel with a picon in the picon folder: the name of the file, orbital position, TV or radio, bouquet and service reference."),
+			"picons-missing": _("Every channel without a picon in the picon folder, with the name the file needs: to look for the picons or to make them. IPTV channels are in it too."),
+			"picons-no-name": _("Channels that get no file name in the chosen name format, or the same one as another channel. Empty when the names are as in the picon folder."),
+			"utf8-picon-list": _("Which UTF-8 name belongs to which service reference, for the DVB channels: the format picons/picons uses, to build picon sets of your own. The CSV file has the same for a spreadsheet."),
+		}[name.rsplit(".", 1)[0]]
+
+	def listEntries(self):
+		entries = []
+		for path, when, names in self.runs:
+			entries.append((f"------ {when} ------", None, ""))
+			entries += [(self.listName(x), ("list", x, join(path, x)), self.listDescription(x) + self.fileText(join(path, x))) for x in names]
+		if not self.runs:
+			entries.append((f"------ {_('Lists of the channels')} ------", None, ""))
+			entries += [(self.listName(x), ("list", x, ""), self.listDescription(x) + "\n\n" + _("Not there yet: GREEN writes the lists of the channels."))
+				for x in (CSV_FOUND.replace(".csv", ".txt"), CSV_MISSING.replace(".csv", ".txt"), CSV_NONAME.replace(".csv", ".txt"), UTF8_LIST)]
+		return entries
+
+	def load(self):
+		"""The saved lists, read in a thread: the folder can be on a network drive."""
+		target = config.plugins.piconmanager.backup_path.value
+		threads.deferToThread(savedLists, target).addCallbacks(self.loaded, lambda failure: self.loaded([]))
+
+	def loaded(self, runs):
+		if self.closed:
+			return
+		self.runs = runs
+		index = self["list"].getSelectedIndex()
+		self.choices = self.reportEntries()
+		first = len(self.choices) + 1  # below the heading of the newest lists
+		self.choices += self.listEntries()
+		self["list"].setList([x[0] for x in self.choices])
+		index = first if self.newest else min(max(index, 0), len(self.choices) - 1)
+		self.newest = False
+		if not self.selectable(index):
+			index -= 1  # the last list of these is gone
+		self.lastIndex = index
+		self["list"].moveToIndex(index)
+		self.showDescription()
+
+	def showDescription(self):
+		PiconMoreScreen.showDescription(self)
+		deletable = self.deletable()
+		self["key_blue"].setText((_("Clear log") if deletable[1] == "log" else _("Delete")) if deletable else "")
+		(self["ring_blue"].show if deletable else self["ring_blue"].hide)()
+
+	def current(self):
+		index = self["list"].getSelectedIndex()
+		return self.choices[index] if self.selectable(index) else None
+
+	def deletable(self):
+		"""The (kind, key, path) of the selected entry when it has a file, else None."""
+		entry = self.current()
+		return entry[1] if entry and entry[1][2] and isfile(entry[1][2]) else None
+
+	# keys
+
+	def create(self):
+		self.close(True)
+
+	def view(self):
+		entry = self.current()
+		if not entry:
+			return
+		kind, key, path = entry[1]
+		if path and isfile(path):
+			self.session.open(PiconTextScreen, entry[0], path, bottom=key == "log")
+		elif key in ("changes", "sets"):
+			self.session.open(PiconTextScreen, entry[0], text=PiconReports.text(key, self.folder))
+		else:
+			text = PiconReports.emptyText(key) if kind == "report" else _("Not there yet: GREEN writes the lists of the channels.")
+			self.session.open(MessageBox, text, MessageBox.TYPE_INFO, timeout=10)
+
+	def askDelete(self):
+		item = self.deletable()
+		if not item:
+			return
+		kind, key, path = item
+		if kind == "report":
+			text = _("Clear the debug log?") if key == "log" else _("Delete this list?")
+			self.session.openWithCallback(lambda answer: answer and self.deleteReport(key, path), MessageBox, f"{text}\n{path}", MessageBox.TYPE_YESNO, default=False)
+			return
+		index = next((i for i, x in enumerate(self.runs) if x[0] == dirname(path)), 0)
+		run = self.runs[index]
+		choices = [(_("Only this list"), [path]), (_("All lists of %s") % run[1], self.runFiles([run]))]
+		if self.runs[index + 1:]:
+			choices.append((_("All older lists"), self.runFiles(self.runs[index + 1:])))
+		self.session.openWithCallback(self.deleteLists, ChoiceBox, title=_("Delete") + f": {self.listName(key)}", list=choices)
+
+	@staticmethod
+	def runFiles(runs):
+		return [join(path, x) for path, _when, names in runs for x in names]
+
+	def deleteReport(self, key, path):
+		for name in (path, f"{path}.1") if key == "log" else (path,):
+			with suppress(OSError):
+				remove(name)
+		if key == "log":
+			log(f"===== PiconManager {pversion} | {imageInfo()} | Python {python_version()} =====")
+		self.load()
+
+	def deleteLists(self, answer):
+		"""Only the files the plugin wrote; their folder when it is empty then."""
+		if not answer:
+			return
+		for path in answer[1]:
+			try:
+				remove(path)
+			except OSError:
+				logError(f"deleting {path}")
+		for folder in {dirname(x) for x in answer[1]}:
+			with suppress(OSError):
+				rmdir(folder)
+		self.load()
+
+
 def namesHelp():
-	return " " + _("CSV: also the picon names as service reference, UTF-8 and SNP name.") + " " + _("utf8-picon-list.txt: UTF-8 name=reference of the DVB channels.")
+	return " " + _("CSV: also the picon names as service reference, UTF-8 and SNP name.") + " " + _("utf8-picon-list (.txt, .csv): UTF-8 name=reference of the DVB channels.")
 
 
 def listsHelp():
@@ -8116,7 +8348,8 @@ def listsHelp():
 
 
 class PiconBackupScreen(ConfigListScreen, Screen):
-	"""The options of a backup of the picon folder (kept for the next one); GREEN closes with True: back up."""
+	"""The options of a backup of the picon folder (kept for the next one); GREEN closes with True: back up. With
+	onlyLists those of the lists of the channels, whatever a backup is set to."""
 	skin = ScaledSkin(screenHeader("PiconManagerBackup", "Back up the picons") + """
 		<widget name="config" position="20,54" size="790,400" itemHeight="32" font="Regular;22" transparent="1" scrollbarMode="showOnDemand" />
 		<widget name="info" position="20,470" size="790,130" font="Regular;22" foregroundColor="#00fba207" transparent="1" />
@@ -8124,15 +8357,16 @@ class PiconBackupScreen(ConfigListScreen, Screen):
 """ + colorButtons(652, ("red", "green")) + """
 	</screen>""")
 
-	def __init__(self, session, folder):
+	def __init__(self, session, folder, onlyLists=False):
 		Screen.__init__(self, session)
 		self.folder = folder
+		self.onlyLists = onlyLists
 		self.liste = []
 		self.helps = []
 		ConfigListScreen.__init__(self, self.liste, on_change=self.loadList)
-		self.setTitle(_("Back up the picons"))
+		self.setTitle(_("Create lists") if onlyLists else _("Back up the picons"))
 		self["key_red"] = Label(_("Cancel"))
-		self["key_green"] = Label(_("Back up"))
+		self["key_green"] = Label(_("Create lists") if onlyLists else _("Back up"))
 		self["info"] = Label()
 		self["settinghelp"] = Label()
 		self["actions"] = ActionMap(["SetupActions", "ColorActions"], {
@@ -8155,15 +8389,17 @@ class PiconBackupScreen(ConfigListScreen, Screen):
 		def entry(text, element, description):
 			self.liste.append(getConfigListEntry(text, element))
 			self.helps.append(description)
-		entry(_("Back up as:"), pm.backup_kind, _("A ZIP file (one file, also for a PC) or a folder with the picons.") + " " + listsHelp())
-		if pm.backup_kind.value == "lists":
+		lists = self.onlyLists or pm.backup_kind.value == "lists"
+		if not self.onlyLists:
+			entry(_("Back up as:"), pm.backup_kind, _("A ZIP file (one file, also for a PC) or a folder with the picons.") + " " + listsHelp())
+		if lists:
 			entry(_("Channels:"), pm.backup_channels, _("The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."))
 			entry(_("Format of the lists:"), pm.backup_listformat, _("Text: columns below each other, to read in any editor. CSV: for a spreadsheet, separated by semicolons or commas as usual in the language of the receiver.") + namesHelp())
 			entry(_("File names:"), pm.backup_names, _("The picon names in the lists: as in the picon folder (without picon: the service reference name) or in a name format."))
 		else:
 			self.picturesEntries(entry)
 		entry(_("Back up to:"), pm.backup_path, _("The folder the lists are saved in (OK: choose it). They get a folder of their own: channel-lists_<date and time>.")
-			if pm.backup_kind.value == "lists" else _("The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."))
+			if lists else _("The folder the backup is saved in (OK: choose it). The backup gets the name picons_<folder>_<date and time>."))
 		self["config"].setList(self.liste)
 		self["info"].setText(_("Picon folder: ") + self.folder)
 		self.showDescription()
@@ -9496,6 +9732,8 @@ def channelsWithoutPicon(folder, channels):
 BACKUP_PREFIX = "picons_"
 CSV_FOUND, CSV_MISSING, CSV_NONAME = "picons-found.csv", "picons-missing.csv", "picons-no-name.csv"
 UTF8_LIST = "utf8-picon-list.txt"
+UTF8_CSV = "utf8-picon-list.csv"
+LISTS_PREFIX = "channel-lists_"  # the folders of the lists in the backup folder: channel-lists_<date>_<time>
 
 
 def folderChannelPicons(folder, channels):
@@ -9529,9 +9767,9 @@ def allPiconNames(serviceref, servicename):
 	return [x.removesuffix(".png") for x in names]
 
 
-def utf8List(rows):
-	"""The UTF-8 name and the reference of the DVB channels, a line each ("zdf hd=2B66_3F3_1_C00000": service id,
-	transport stream, network, namespace without sub-network), the format of the logo list of picons/picons. Without
+def utf8Names(rows):
+	"""The UTF-8 name and the reference of the DVB channels, sorted ("zdf hd", "2B66_3F3_1_C00000": service id,
+	transport stream, network, namespace without sub-network), as in the logo list of picons/picons. Without
 	the channels of streams and plugins (namespace CCCC0000) and those with a number as name."""
 	lines = set()
 	for serviceref, servicename, _bouquet, _picon in rows:
@@ -9542,7 +9780,7 @@ def utf8List(rows):
 			serviceId, stream, network, namespace = (int(x, 16) for x in str(serviceref).split(":")[3:7])
 			if namespace >> 16 != 0xCCCC:
 				lines.add((utf8Name, f"{serviceId:X}_{stream:X}_{network:X}_{namespace >> 16:X}0000"))
-	return "".join(f"{name}={ref}\n" for name, ref in sorted(lines))
+	return sorted(lines)
 
 
 def backupPlan(rows, files, fmt, scope, listFormat="csv"):
@@ -9580,14 +9818,17 @@ def backupPlan(rows, files, fmt, scope, listFormat="csv"):
 		CSV_NONAME: listTable(["channel", "picon"] + columns + ["note"], noName, listFormat)}
 	if listFormat == "text":
 		lists = {x.replace(".csv", ".txt"): y for x, y in lists.items()}
-	lists[UTF8_LIST] = utf8List(rows)
+	utf8 = utf8Names(rows)
+	lists[UTF8_LIST] = "".join(f"{name}={ref}\n" for name, ref in utf8)  # the format of picons/picons
+	if listFormat == "csv":
+		lists[UTF8_CSV] = listTable(["utf8 name", "reference"], utf8, listFormat)
 	return plan, lists
 
 
 def writeLists(lists, target):
 	"""Write lists ({file name: text}) into a new folder in target, returns its path (runs in a thread). Its name does
 	not start with BACKUP_PREFIX: there are no picons to restore in it."""
-	base = path = join(target, strftime("channel-lists_%Y-%m-%d_%H%M", localtime()))
+	base = path = join(target, LISTS_PREFIX + strftime("%Y-%m-%d_%H%M", localtime()))
 	count = 1
 	while lexists(path):
 		count += 1
@@ -9597,6 +9838,24 @@ def writeLists(lists, target):
 		with open(join(path, name), "w", encoding="utf-8", newline="") as f:
 			f.write(text)
 	return path
+
+
+def savedLists(target):
+	"""The lists writeLists saved in target, the newest first: [(folder, time as text, file names)] (runs in a thread)."""
+	order = [y for x in (CSV_FOUND, CSV_MISSING, CSV_NONAME, UTF8_CSV) for y in (x.replace(".csv", ".txt"), x)]
+	runs = []
+	with suppress(OSError):
+		for name in listdir(target):
+			match = search(rf"^{LISTS_PREFIX}(\d{{4}})-(\d\d)-(\d\d)_(\d\d)(\d\d)(?:_(\d+))?$", name)
+			files = set()
+			with suppress(OSError):
+				files = set(listdir(join(target, name))) if match else files
+			names = [x for x in order if x in files]
+			if names:
+				year, month, day, hour, minute, count = match.groups()
+				runs.append(((year, month, day, hour, minute, int(count or 1)), join(target, name),
+					f"{day}.{month}.{year} {hour}:{minute}" + (f" ({count})" if count else ""), names))
+	return [x[1:] for x in sorted(runs, reverse=True)]
 
 
 def backupName(folder):
