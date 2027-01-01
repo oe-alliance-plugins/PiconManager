@@ -480,6 +480,14 @@ _generated = {}  # key: generated image (backgrounds, masks, frames of a style a
 GENERATED_MAX = 24  # the style screen makes another key for every change
 
 
+def releaseImages():
+	"""Forget the templates and the generated images (the plugin is closed)."""
+	with _lock:
+		_templates.clear()
+		_templateErrors.clear()
+		_generated.clear()
+
+
 def _cached(key, make):
 	"""A generated image of the key, made once (the download threads share it)."""
 	with _lock:

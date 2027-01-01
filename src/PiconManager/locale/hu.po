@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 17:10+0100\n"
+"POT-Creation-Date: 2027-01-01 23:01+0100\n"
 "PO-Revision-Date: 2026-12-11 12:00+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: Hungarian\n"
@@ -180,6 +180,16 @@ msgstr "Összes csatorna"
 msgid "All channels / only without picon / only odd picons"
 msgstr "Összes csatorna / csak picon nélküliek / csak szokatlan piconok"
 
+msgid "All lists and reports of the plugin in one place, each one explained: the channels with and without picon, what the last download did not find, the last picon check, the debug log, the changes and the sets. View them, create new lists of the channels and delete old ones."
+msgstr "A bővítmény összes listája és jelentése egy helyen, mindegyik magyarázattal: a csatornák piconnal és picon nélkül, amit az utolsó letöltés nem talált, az utolsó picon ellenőrzés, a hibakeresési napló, a változások és a készletek. Megnézés, új csatornalisták készítése és a régiek törlése."
+
+#, python-format
+msgid "All lists of %s"
+msgstr "Minden lista ekkorról: %s"
+
+msgid "All older lists"
+msgstr "Minden régebbi lista"
+
 #, python-format
 msgid "All picons: %d"
 msgstr "Az összes picon: %d"
@@ -305,6 +315,9 @@ msgstr "Bordó"
 msgid "CSV (spreadsheet)"
 msgstr "CSV (táblázatkezelő)"
 
+msgid "CSV: also the picon names as service reference, UTF-8 and SNP name."
+msgstr "CSV: a piconnevek szolgáltatás referenciaként, UTF-8 és SNP névként is."
+
 msgid "Cable"
 msgstr "Kábel"
 
@@ -338,11 +351,20 @@ msgstr "A csokrok csatornái"
 msgid "Channels sharing a picon get a link to one file instead of a copy each."
 msgstr "A közös piconú csatornák egy fájlra mutató linket kapnak, nem külön másolatot."
 
+msgid "Channels that get no file name in the chosen name format, or the same one as another channel. Empty when the names are as in the picon folder."
+msgstr "Csatornák, amelyek a választott névformátumban nem kapnak fájlnevet, vagy ugyanazt kapják, mint egy másik csatorna. Üres, ha a nevek olyanok, mint a picon mappában."
+
 msgid "Channels the parental control hides in the channel list get picons too."
 msgstr "A szülői zár által a csatornalistában elrejtett csatornák is kapnak picont."
 
-msgid "Channels without picon"
-msgstr "Picon nélküli csatornák"
+msgid "Channels with picon"
+msgstr "Csatornák piconnal"
+
+msgid "Channels without a file name of their own"
+msgstr "Saját fájlnév nélküli csatornák"
+
+msgid "Channels without picon in the folder"
+msgstr "Picon nélküli csatornák a mappában"
 
 #, python-format
 msgid "Channels without picon: %d"
@@ -445,6 +467,9 @@ msgstr "%s nem írható"
 msgid "Cream"
 msgstr "Krém"
 
+msgid "Create lists"
+msgstr "Listák készítése"
+
 msgid "Create text picons:"
 msgstr "Szöveges piconok létrehozása:"
 
@@ -528,6 +553,9 @@ msgstr "A csatorna piconjának törlése"
 #, python-format
 msgid "Delete the style \"%s\"?"
 msgstr "Törli a(z) \"%s\" stílust?"
+
+msgid "Delete this list?"
+msgstr "Törli ezt a listát?"
 
 #, python-brace-format
 msgid "Deleted: {}"
@@ -627,6 +655,12 @@ msgstr "Minden csatornának van piconja."
 
 msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
 msgstr "A csomagok minden csatornája a piconjával: picon nélkül pirossal, saját piconok kékkel (a letöltések megtartják őket). Piconok másolása, beillesztése és törlése, az utolsó módosítások visszavonása. EPG: csomagok szerint csoportosítva, CH+ / CH-: következő csomag. 0: rácsnézet. Sárga: csak picon nélküliek vagy csak szokatlan piconok. OK: következő picon nélküli csatorna. MENU: a picon keresése minden forrásban, picon stílus egy piconra, saját kép, saját jelölés, szöveges piconok, IPTV logók, ugrás csomagra, csatorna keresése."
+
+msgid "Every channel with a picon in the picon folder: the name of the file, orbital position, TV or radio, bouquet and service reference."
+msgstr "Minden csatorna, amelynek van piconja a picon mappában: fájlnév, orbitális pozíció, TV vagy rádió, csomag és szolgáltatás referencia."
+
+msgid "Every channel without a picon in the picon folder, with the name the file needs: to look for the picons or to make them. IPTV channels are in it too."
+msgstr "Minden csatorna, amelynek nincs piconja a picon mappában, a fájlhoz szükséges névvel: a piconok kereséséhez vagy készítéséhez. Az IPTV csatornák is benne vannak."
 
 msgid "Every kind of picon folder is there once: nothing to merge."
 msgstr "Minden picon mappa fajta csak egyszer van: nincs mit összevonni."
@@ -865,8 +899,8 @@ msgstr "A \"removed\" almappában"
 msgid "Include channels hidden by parental control:"
 msgstr "Szülői zárral elrejtett csatornák is:"
 
-msgid "Info: plugin, system, reports"
-msgstr "Info: bővítmény, rendszer, jelentések"
+msgid "Info: plugin, system"
+msgstr "Info: bővítmény, rendszer"
 
 msgid "Insert picon"
 msgstr "Picon beillesztése"
@@ -963,6 +997,9 @@ msgstr "Törölt hivatkozások: %d"
 
 msgid "List view"
 msgstr "Listanézet"
+
+msgid "Lists and reports"
+msgstr "Listák és jelentések"
 
 msgid "Lists of the channels"
 msgstr "A csatornák listái"
@@ -1275,11 +1312,17 @@ msgstr "Nincs elég szabad hely itt: %s."
 msgid "Not everything could be put back:"
 msgstr "Nem minden állítható vissza:"
 
+msgid "Not found in the last download"
+msgstr "Az utolsó letöltés nem találta"
+
 msgid "Not older than X days:"
 msgstr "Legfeljebb X napos:"
 
 msgid "Not older than X days: "
 msgstr "Legfeljebb X napos: "
+
+msgid "Not there yet: GREEN writes the lists of the channels."
+msgstr "Még nincs: a ZÖLD elkészíti a csatornák listáit."
 
 #, python-format
 msgid "Not used (not on this receiver, the default instead): %s"
@@ -1320,6 +1363,9 @@ msgstr "Csak a csatornák listái: piconok nélkül, csak hogy mely csatornákna
 
 msgid "Only odd picons"
 msgstr "Csak szokatlan"
+
+msgid "Only this list"
+msgstr "Csak ez a lista"
 
 msgid "Only without picon"
 msgstr "Csak picon nélküliek"
@@ -1674,9 +1720,6 @@ msgstr "Lecseréli %s piconját az IPTV-csatorna logójára?"
 #, python-format
 msgid "Replace the style \"%s\"?"
 msgstr "Lecseréli a(z) \"%s\" stílust?"
-
-msgid "Reports"
-msgstr "Jelentések"
 
 msgid "Rest: the newer one"
 msgstr "Többi: az újabb"
@@ -2036,8 +2079,8 @@ msgstr "Az utolsó kereséskor talált csatornák nem kapnak picont."
 msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
 msgstr "A csomagok csatornái, vagy a vevő által ismert összes TV- és rádiócsatorna, azok is, amelyek egyik csomagban sincsenek (csatornakeresés után könnyen több ezer)."
 
-msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
-msgstr "A csatornák, amelyekhez az utolsó teljes letöltés nem talált picont (a bővítmény picon mappája)."
+msgid "The channels the set of the last complete download had no picon for. Every complete download writes the list again and removes it when nothing is missing. A channel in it can have a picon all the same: one of your own, a text picon or one of an earlier set."
+msgstr "A csatornák, amelyekhez az utolsó teljes letöltés készletében nem volt picon. Minden teljes letöltés újraírja a listát, és eltávolítja, ha semmi sem hiányzik. A listán lévő csatornának ettől még lehet piconja: saját, szöveges vagy egy korábbi készletből való."
 
 #, python-format
 msgid "The channels without picon are listed in %s"
@@ -2109,6 +2152,9 @@ msgstr "A legnagyobb betűk a picon magasságához képest: egy rövid név nem 
 
 msgid "The last result of More > Check the picons: for every channel why the image shows no picon."
 msgstr "A Több > Piconok ellenőrzése utolsó eredménye: minden csatornára, miért nem mutat picont az image."
+
+msgid "The list is empty."
+msgstr "A lista üres."
 
 #, python-format
 msgid "The list of all channels: %s"
@@ -2289,6 +2335,9 @@ msgstr "Türkiz"
 msgid "Two corners"
 msgstr "Két sarok"
 
+msgid "UTF-8 name = reference"
+msgstr "UTF-8 név = referencia"
+
 #, python-format
 msgid "Unchanged: %d"
 msgstr "Változatlan: %d"
@@ -2356,8 +2405,11 @@ msgstr "VTi név"
 msgid "VTi name format"
 msgstr "VTi névformátum"
 
-msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp."
-msgstr "A bővítmény verziója, licence és forrása; a vevő, a picon mappák a piconjaikkal és a szabad hellyel, és a beállítások; a jelentések: hibakeresési napló, utolsó picon ellenőrzés, picon nélküli csatornák, változások és rendezések, készletek és saját források. BALRA / JOBBRA: az oldalak, SÁRGA: másik jelentés, ZÖLD: minden egy szövegfájlba (fórumbejegyzéshez), a naplófájl mellé, különben /tmp."
+msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings. LEFT / RIGHT: the pages, GREEN: this and all reports into one text file (for a forum post), next to the log file, else /tmp."
+msgstr "A bővítmény verziója, licence és forrása; a vevő, a picon mappák a piconjaikkal és a szabad hellyel, és a beállítások. BALRA / JOBBRA: az oldalak, ZÖLD: ez és minden jelentés egy szövegfájlba (fórumbejegyzéshez), a naplófájl mellé, különben /tmp."
+
+msgid "View"
+msgstr "Megnézés"
 
 msgid "Vignette"
 msgstr "Vignetta"
@@ -2370,6 +2422,9 @@ msgstr "Ibolya"
 
 msgid "When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."
 msgstr "Ha ugyanaz a készlet már a mappában van, a változatlan piconokat csak a szerverrel veti össze, nem tölti le újra."
+
+msgid "Which UTF-8 name belongs to which service reference, for the DVB channels: the format picons/picons uses, to build picon sets of your own. The CSV file has the same for a spreadsheet."
+msgstr "Melyik UTF-8 név melyik szolgáltatás referenciához tartozik a DVB csatornáknál: a picons/picons formátuma, saját picon készletek készítéséhez. A CSV fájl ugyanezt tartalmazza táblázatkezelőhöz."
 
 msgid "Which one is kept?"
 msgstr "Melyik maradjon?"
@@ -2599,6 +2654,9 @@ msgstr "ismeretlen archívumfajta"
 
 msgid "upper case"
 msgstr "nagybetűk"
+
+msgid "utf8-picon-list (.txt, .csv): UTF-8 name=reference of the DVB channels."
+msgstr "utf8-picon-list (.txt, .csv): a DVB csatornák UTF-8 neve=referenciája."
 
 msgid "very small"
 msgstr "nagyon kicsi"

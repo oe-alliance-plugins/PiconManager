@@ -4,7 +4,7 @@ update of the picon folders loads every set again for the channels of its bouque
 SETS_FILE in the data folder of the picon folder (datapaths, JSON): {"sets": [set, ...]}, the oldest first, a set: {"url": set url with the style,
 "mode", "list", "id", "size", "name", "loaded": ISO date, "bouquets": None (all bouquets of the download settings)
 or the bouquet files}. A channel in the bouquets of several sets gets the picon of the newest one. The set marker
-(.piconmanager_set, plugin.py) holds the newest set as before: older versions and the screen read it; a sets file
+(.piconmanager_set, ui.py) holds the newest set as before: older versions and the screen read it; a sets file
 whose newest set is not the marker (an older version downloaded since) is not used. Without a sets file the
 marker is the one set of all bouquets."""
 from json import dumps, load

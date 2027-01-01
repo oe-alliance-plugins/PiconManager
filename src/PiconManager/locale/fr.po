@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PiconManager\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 17:10+0100\n"
+"POT-Creation-Date: 2027-01-01 23:01+0100\n"
 "PO-Revision-Date: 2026-10-07 20:14+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -181,6 +181,16 @@ msgstr "Toutes les chaînes"
 msgid "All channels / only without picon / only odd picons"
 msgstr "Toutes les chaînes / sans picon / picons atypiques"
 
+msgid "All lists and reports of the plugin in one place, each one explained: the channels with and without picon, what the last download did not find, the last picon check, the debug log, the changes and the sets. View them, create new lists of the channels and delete old ones."
+msgstr "Toutes les listes et tous les rapports du plugin au même endroit, chacun avec une explication : les chaînes avec et sans picon, ce que le dernier téléchargement n'a pas trouvé, la dernière vérification des picons, le journal de débogage, les modifications et les sets. Les afficher, créer de nouvelles listes des chaînes et supprimer les anciennes."
+
+#, python-format
+msgid "All lists of %s"
+msgstr "Toutes les listes du %s"
+
+msgid "All older lists"
+msgstr "Toutes les listes plus anciennes"
+
 #, python-format
 msgid "All picons: %d"
 msgstr "Tous les picons : %d"
@@ -306,6 +316,9 @@ msgstr "Bordeaux"
 msgid "CSV (spreadsheet)"
 msgstr "CSV (tableur)"
 
+msgid "CSV: also the picon names as service reference, UTF-8 and SNP name."
+msgstr "CSV : aussi les noms des picons en référence de service, nom UTF-8 et SNP."
+
 msgid "Cable"
 msgstr "Câble"
 
@@ -339,11 +352,20 @@ msgstr "Chaînes des bouquets"
 msgid "Channels sharing a picon get a link to one file instead of a copy each."
 msgstr "Les chaînes partageant un picon reçoivent un lien vers un seul fichier au lieu d'une copie chacune."
 
+msgid "Channels that get no file name in the chosen name format, or the same one as another channel. Empty when the names are as in the picon folder."
+msgstr "Chaînes qui ne reçoivent aucun nom de fichier dans le format de nom choisi, ou le même qu'une autre chaîne. Vide quand les noms sont ceux du dossier des picons."
+
 msgid "Channels the parental control hides in the channel list get picons too."
 msgstr "Les chaînes que le contrôle parental masque dans la liste des chaînes reçoivent aussi des picons."
 
-msgid "Channels without picon"
-msgstr "Chaînes sans picon"
+msgid "Channels with picon"
+msgstr "Chaînes avec picon"
+
+msgid "Channels without a file name of their own"
+msgstr "Chaînes sans nom de fichier propre"
+
+msgid "Channels without picon in the folder"
+msgstr "Chaînes sans picon dans le dossier"
 
 #, python-format
 msgid "Channels without picon: %d"
@@ -446,6 +468,9 @@ msgstr "Impossible d'écrire %s"
 msgid "Cream"
 msgstr "Crème"
 
+msgid "Create lists"
+msgstr "Créer les listes"
+
 msgid "Create text picons:"
 msgstr "Créer des picons texte :"
 
@@ -529,6 +554,9 @@ msgstr "Supprimer le picon de la chaîne"
 #, python-format
 msgid "Delete the style \"%s\"?"
 msgstr "Supprimer le style \"%s\" ?"
+
+msgid "Delete this list?"
+msgstr "Supprimer cette liste ?"
 
 #, python-brace-format
 msgid "Deleted: {}"
@@ -628,6 +656,12 @@ msgstr "Chaque chaîne a un picon."
 
 msgid "Every channel of the bouquets with its picon: without picon in red, own picons in blue (downloads keep them). Copy, insert and delete picons, undo the last changes. EPG: grouped by bouquet, CH+ / CH-: next bouquet. 0: grid view. Yellow: only without picon or only odd picons. OK: next channel without picon. MENU: search the picon in all sources, picon style for one picon, picture of your own, own mark, text picons, IPTV logos, go to bouquet, search channel."
 msgstr "Chaque chaîne des bouquets avec son picon : sans picon en rouge, picons perso en bleu (les téléchargements les gardent). Copier, insérer et supprimer des picons, annuler les dernières modifications. EPG : groupé par bouquet, CH+ / CH- : bouquet suivant. 0 : vue grille. Jaune : seulement sans picon ou seulement les picons atypiques. OK : chaîne suivante sans picon. MENU : chercher le picon dans toutes les sources, style de picon pour un picon, image perso, marque perso, picons texte, logos IPTV, aller au bouquet, chercher une chaîne."
+
+msgid "Every channel with a picon in the picon folder: the name of the file, orbital position, TV or radio, bouquet and service reference."
+msgstr "Toutes les chaînes ayant un picon dans le dossier des picons : nom du fichier, position orbitale, TV ou radio, bouquet et référence de service."
+
+msgid "Every channel without a picon in the picon folder, with the name the file needs: to look for the picons or to make them. IPTV channels are in it too."
+msgstr "Toutes les chaînes sans picon dans le dossier des picons, avec le nom que doit porter le fichier : pour chercher les picons ou les créer. Les chaînes IPTV y figurent aussi."
 
 msgid "Every kind of picon folder is there once: nothing to merge."
 msgstr "Chaque type de dossier des picons n'existe qu'une fois : rien à fusionner."
@@ -866,8 +900,8 @@ msgstr "Dans le sous-dossier \"removed\""
 msgid "Include channels hidden by parental control:"
 msgstr "Inclure les chaînes masquées par le contrôle parental :"
 
-msgid "Info: plugin, system, reports"
-msgstr "Info : plugin, système, rapports"
+msgid "Info: plugin, system"
+msgstr "Info : plugin, système"
 
 msgid "Insert picon"
 msgstr "Insérer le picon"
@@ -964,6 +998,9 @@ msgstr "Liens supprimés : %d"
 
 msgid "List view"
 msgstr "Vue liste"
+
+msgid "Lists and reports"
+msgstr "Listes et rapports"
 
 msgid "Lists of the channels"
 msgstr "Listes des chaînes"
@@ -1276,11 +1313,17 @@ msgstr "Pas assez d'espace libre dans %s."
 msgid "Not everything could be put back:"
 msgstr "Tout n'a pas pu être rétabli :"
 
+msgid "Not found in the last download"
+msgstr "Introuvables au dernier téléchargement"
+
 msgid "Not older than X days:"
 msgstr "Pas plus de X jours :"
 
 msgid "Not older than X days: "
 msgstr "Pas plus de X jours : "
+
+msgid "Not there yet: GREEN writes the lists of the channels."
+msgstr "Pas encore créée : VERT crée les listes des chaînes."
 
 #, python-format
 msgid "Not used (not on this receiver, the default instead): %s"
@@ -1321,6 +1364,9 @@ msgstr "Seulement les listes des chaînes : pas de picons, juste quelles chaîne
 
 msgid "Only odd picons"
 msgstr "Picons atypiques"
+
+msgid "Only this list"
+msgstr "Seulement cette liste"
 
 msgid "Only without picon"
 msgstr "Sans picon"
@@ -1675,9 +1721,6 @@ msgstr "Remplacer le picon de %s par le logo de la chaîne IPTV ?"
 #, python-format
 msgid "Replace the style \"%s\"?"
 msgstr "Remplacer le style \"%s\" ?"
-
-msgid "Reports"
-msgstr "Rapports"
 
 msgid "Rest: the newer one"
 msgstr "Reste : le plus récent"
@@ -2037,8 +2080,8 @@ msgstr "Les chaînes trouvées lors de la dernière recherche ne reçoivent pas 
 msgid "The channels of the bouquets, or every TV and radio channel the receiver knows, also those in no bouquet (after a channel search easily thousands)."
 msgstr "Les chaînes des bouquets, ou toutes les chaînes TV et radio que le récepteur connaît, même celles qui ne sont dans aucun bouquet (après une recherche de chaînes, facilement des milliers)."
 
-msgid "The channels the last complete download found no picon for (picon folder of the plugin)."
-msgstr "Les chaînes pour lesquelles le dernier téléchargement complet n'a trouvé aucun picon (dossier de picons du plugin)."
+msgid "The channels the set of the last complete download had no picon for. Every complete download writes the list again and removes it when nothing is missing. A channel in it can have a picon all the same: one of your own, a text picon or one of an earlier set."
+msgstr "Les chaînes pour lesquelles le set du dernier téléchargement complet n'avait pas de picon. Chaque téléchargement complet réécrit la liste et la supprime quand rien ne manque. Une chaîne de la liste peut quand même avoir un picon : un picon personnel, un picon texte ou celui d'un set précédent."
 
 #, python-format
 msgid "The channels without picon are listed in %s"
@@ -2110,6 +2153,9 @@ msgstr "Les plus grandes lettres, en part de la hauteur du picon : un nom court 
 
 msgid "The last result of More > Check the picons: for every channel why the image shows no picon."
 msgstr "Le dernier résultat de Plus > Vérifier les picons : pour chaque chaîne, pourquoi l'image n'affiche aucun picon."
+
+msgid "The list is empty."
+msgstr "La liste est vide."
 
 #, python-format
 msgid "The list of all channels: %s"
@@ -2290,6 +2336,9 @@ msgstr "Turquoise"
 msgid "Two corners"
 msgstr "Deux coins"
 
+msgid "UTF-8 name = reference"
+msgstr "Nom UTF-8 = référence"
+
 #, python-format
 msgid "Unchanged: %d"
 msgstr "Inchangés : %d"
@@ -2357,8 +2406,11 @@ msgstr "Nom VTi"
 msgid "VTi name format"
 msgstr "Format de noms VTi"
 
-msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings; the reports: debug log, last picon check, channels without picon, changes and tidy-ups, sets and own sources. LEFT / RIGHT: the pages, YELLOW: another report, GREEN: all of it into one text file (for a forum post), next to the log file, else /tmp."
-msgstr "Version, licence et source du plugin ; le récepteur, les dossiers de picons avec leurs picons et l'espace libre, et les réglages ; les rapports : journal de débogage, dernière vérification des picons, chaînes sans picon, modifications et rangements, sets et sources personnelles. GAUCHE / DROITE : les pages, JAUNE : un autre rapport, VERT : tout dans un fichier texte (pour un message de forum), à côté du fichier journal, sinon /tmp."
+msgid "Version, license and source of the plugin; the receiver, the picon folders with their picons and free space and the settings. LEFT / RIGHT: the pages, GREEN: this and all reports into one text file (for a forum post), next to the log file, else /tmp."
+msgstr "Version, licence et source du plugin ; le récepteur, les dossiers de picons avec leurs picons et l'espace libre, et les réglages. GAUCHE / DROITE : les pages, VERT : ceci et tous les rapports dans un fichier texte (pour un message de forum), à côté du fichier journal, sinon /tmp."
+
+msgid "View"
+msgstr "Afficher"
 
 msgid "Vignette"
 msgstr "Vignette"
@@ -2371,6 +2423,9 @@ msgstr "Violet"
 
 msgid "When the same set is in the folder already, unchanged picons are only checked with the server, not loaded again."
 msgstr "Si le même set est déjà dans le dossier, les picons inchangés sont seulement vérifiés auprès du serveur, pas téléchargés à nouveau."
+
+msgid "Which UTF-8 name belongs to which service reference, for the DVB channels: the format picons/picons uses, to build picon sets of your own. The CSV file has the same for a spreadsheet."
+msgstr "Quel nom UTF-8 correspond à quelle référence de service, pour les chaînes DVB : le format utilisé par picons/picons, pour créer ses propres sets de picons. Le fichier CSV contient la même chose pour un tableur."
 
 msgid "Which one is kept?"
 msgstr "Lequel est conservé ?"
@@ -2600,6 +2655,9 @@ msgstr "type d'archive inconnu"
 
 msgid "upper case"
 msgstr "majuscules"
+
+msgid "utf8-picon-list (.txt, .csv): UTF-8 name=reference of the DVB channels."
+msgstr "utf8-picon-list (.txt, .csv) : nom UTF-8=référence des chaînes DVB."
 
 msgid "very small"
 msgstr "très petit"

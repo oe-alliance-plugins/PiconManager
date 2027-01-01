@@ -5,6 +5,24 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.8.3 - 2027-01-01
+
+- Bouquet picon editor: saving a text picon crashed enigma2 and the picon was not saved (since 2.7.9).
+- Lists of the channels: the CSV files also have the picon name of every channel as service reference, UTF-8 and SNP
+  name. New file utf8-picon-list.txt with UTF-8 name=reference of the DVB channels, the format picons/picons uses
+  (with CSV also as utf8-picon-list.csv for a spreadsheet).
+- More: "Lists and reports" - the saved lists of the channels, what the last download did not find, the last picon
+  check, the debug log, changes and sets in one place, each one explained on the right with its time, size and path.
+  OK shows it (the selected line in full below the list), GREEN creates new lists, BLUE deletes one, all of a run or
+  all older ones. "Info" has the pages About and System, GREEN there still writes all reports into one text file.
+- Start of enigma2: only the small plugin.py is loaded, the screens and downloads (ui.py) when the plugin is opened.
+  The look for new channels without picon loads them only after a change of the bouquets.
+- The lists of the logo sets (about 20 MB) and the pictures of the picon style leave the memory a minute after the
+  plugin is closed.
+- Skins with a light background: dark texts instead of the light ones.
+- Closing "Search the picon in all sources", the before / after screen or the info screen while it still loads left
+  an error in the log.
+
 ## 2.8.2 - 2026-12-22
 
 - Back up the picons: "Back up as" has a third choice, "only lists of the channels" - no picons, just which channels
