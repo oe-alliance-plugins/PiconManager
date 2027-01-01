@@ -5,6 +5,10 @@ PiconManager ("Picon Manager by VTi") downloads picons for the channels of the b
 
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## 2.8.3 - 2027-01-01
+
+- Bouquet picon editor: saving a text picon crashed enigma2 and the picon was not saved (since 2.7.9).
+
 ## 2.8.2 - 2026-12-22
 
 - Back up the picons: "Back up as" has a third choice, "only lists of the channels" - no picons, just which channels

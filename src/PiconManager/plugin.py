@@ -6079,7 +6079,8 @@ class PiconCompareScreen(Screen):
 	style (when the caller allows it and there is a style), BLUE: a picon style for this picon only (preview: the
 	picon file styleSource). choices: several pictures [(make, hint, styleSource)] (picon from the TV picture): LEFT /
 	RIGHT goes from one to the other, the title counts them, the style chosen stays. Closes with the path of the new
-	picon (None: cancelled)."""
+	picon (None: cancelled). keepStyle((style, styleValues), None: without the style) is called on GREEN when BLUE chose
+	another style: a closed screen has no attributes any more, its callback can not read them."""
 	skin = ScaledSkin(screenHeader("PiconCompareScreen", "Before / after") + """
 		<widget name="channel" position="20,14" size="700,30" font="Regular;24" foregroundColor="#00f8f2e6" transparent="1" zPosition="3" noWrap="1" />
 		<widget name="beforelabel" position="40,64" size="520,30" font="Regular;24" foregroundColor="#00fba207" transparent="1" halign="center" zPosition="3" />
@@ -6098,14 +6099,15 @@ class PiconCompareScreen(Screen):
 		<widget name="key_leftright" position="972,652" size="178,31" font="Regular;20" transparent="1" zPosition="3" valign="center" noWrap="1" />
 	</screen>""")
 
-	def __init__(self, session, title, channel, before, make, hint="", canToggle=False, style=None, styleSource=None, styleValues=None, choices=None):
+	def __init__(self, session, title, channel, before, make, hint="", canToggle=False, style=None, styleSource=None, styleValues=None, choices=None, keepStyle=None):
 		Screen.__init__(self, session)
 		self.choices = choices or [(make, hint, styleSource)]
 		self.choice = 0
 		self.baseTitle = title
 		make, hint, styleSource = self.choices[0]
 		self.styleValues = styleValues  # PiconStyleScreen.lastValues of style (BLUE goes on from it)
-		self.styleChanged = False  # BLUE chose another style (the caller may keep it for the next picon)
+		self.styleChanged = False  # BLUE chose another style (keepStyle: the caller keeps it for the next picon)
+		self.keepStyle = keepStyle
 		self.make = make
 		self.beforePath = before
 		self.hint = hint
@@ -6248,6 +6250,8 @@ class PiconCompareScreen(Screen):
 
 	def save(self):
 		if self.result and not self.busy:
+			if self.styleChanged and self.keepStyle:
+				self.keepStyle((self.style, self.styleValues) if self.styled else None)
 			self.close(self.result)
 
 	def cancel(self):
@@ -7229,18 +7233,18 @@ class PiconOverviewScreen(Screen, HelpableScreen):
 				textPiconJob(row[1], preview, folderSize, NO_STYLE, False)
 			return note
 
+		def keepStyle(textStyle):
+			self.textStyle = textStyle
+
 		def saved(path):
-			if not path:
-				return
-			if dialog.styleChanged:
-				self.textStyle = (dialog.style, dialog.styleValues) if dialog.styled else None
-			self.savePicon(row, path, _("Text picon") + f": {row[1]}", protect=False)
+			if path:
+				self.savePicon(row, path, _("Text picon") + f": {row[1]}", protect=False)
 
 		with suppress(OSError):
 			remove(preview)
 		style, styleValues = self.textStyle or (None, None)
-		dialog = self.session.openWithCallback(saved, PiconCompareScreen, _("Text picon"), row[1], before, make,
-			f"{folderSize[0]}x{folderSize[1]}", canToggle=True, style=style, styleSource=preview, styleValues=styleValues)
+		self.session.openWithCallback(saved, PiconCompareScreen, _("Text picon"), row[1], before, make,
+			f"{folderSize[0]}x{folderSize[1]}", canToggle=True, style=style, styleSource=preview, styleValues=styleValues, keepStyle=keepStyle)
 
 	def askTextPicons(self, rows):
 		if not rows:

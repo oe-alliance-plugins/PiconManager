@@ -5,6 +5,11 @@ PiconManager ("Picon Manager by VTi") lädt Picons für die Sender der Bouquets 
 
 English: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.8.3 - 2027-01-01
+
+- Bouquet-Picon-Editor: Beim Speichern eines Textpicons stürzte Enigma2 ab, das Picon wurde nicht gespeichert (seit
+  2.7.9).
+
 ## 2.8.2 - 2026-12-22
 
 - Picons sichern: „Sichern als“ hat eine dritte Auswahl, „nur Listen der Sender“ - keine Picons, nur welche Sender ein
